@@ -449,12 +449,35 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
 
 .brand { color: #000; }
 .home > .intro {
-  height: calc(100% - clamp(5px, 1.1dvh, 13px));
+  height: calc(100% - clamp(9px, 1.95dvh, 22px));
   align-self: start;
 }
-@media (max-width: 760px) and (min-height: 555px) and (max-height: 690px) {
-  .home > .intro { padding-block: 5px; }
-  .intro p { display: block; margin-top: 2px; font-size: 11px; line-height: 1.15; }
+@media (max-width: 760px) {
+  .home > .intro {
+    container: capa / size;
+    padding: 8px clamp(13px, 4vw, 20px);
+  }
+  .intro-copy { width: 54%; }
+  .intro h1 {
+    font-size: clamp(21px, min(9.4vw, 27.5cqh), 49px);
+    line-height: .97;
+  }
+  .intro h1 .small-copy { white-space: nowrap; }
+  .intro p {
+    display: block;
+    font-size: clamp(10.5px, 3.1vw, 13px);
+    line-height: 1.22;
+    max-width: 21ch;
+    margin-top: clamp(2px, 3cqh, 6px);
+  }
+  .intro .ornament { display: none; }
+}
+@container capa (min-height: 139px) {
+  .intro .ornament { display: flex; margin-bottom: 5px; }
+}
+@container capa (max-height: 77px) {
+  .intro h1 { font-size: clamp(19px, 28cqh, 22px); }
+  .intro p { font-size: 10.5px; line-height: 1.13; margin-top: 2px; }
 }
 
 .home .service-grid {
@@ -463,7 +486,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   overflow-x: hidden;
   overscroll-behavior: contain;
   padding-block-end: var(--catalog-tail);
-  grid-auto-rows: calc(100% + var(--catalog-tail));
+  grid-auto-rows: calc(100% + var(--catalog-tail) - var(--gallery-viewport-gain, 0px));
   scrollbar-width: none;
 }
 .home .service-grid:has(> :nth-child(5)) { --catalog-tail: 2px; }
@@ -497,7 +520,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   .catalog-head .tabs button { padding-inline: 10px; gap: 5px; }
 }
 @media (max-width: 760px) {
-  .home .service-grid { grid-auto-rows: calc((100% + var(--catalog-tail) - 8px) / 2); }
+  .home .service-grid { grid-auto-rows: calc((100% + var(--catalog-tail) - 8px - var(--gallery-viewport-gain, 0px)) / 2); }
   .home .catalog-bottom { height: 23px; min-height: 23px; }
   .catalog-head .tabs button { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }
 }
@@ -518,7 +541,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   .home .catalog-bottom { height: 20px; min-height: 20px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .home .service-grid { grid-auto-rows: calc(100% + var(--catalog-tail)); }
+  .home .service-grid { grid-auto-rows: calc(100% + var(--catalog-tail) - var(--gallery-viewport-gain, 0px)); }
   .home .catalog-bottom { height: 20px; min-height: 20px; }
 }
 @media (max-width: 760px) and (max-height: 500px) and (orientation: landscape) {
@@ -569,38 +592,269 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   }
 }
 
-/* Os controles permanecem nas suas caixas de toque durante toda a passagem. */
+/* O movimento pertence à tipografia e à gravura. A superfície de toque fica fixa. */
 @media (prefers-reduced-motion: no-preference) {
   [data-arrival] {
-    --arrival-x: 12px;
-    --arrival-art-x: 17px;
-    --arrival-ease: cubic-bezier(.16, .76, .23, 1);
+    --arrival-direction: 1;
+    --arrival-ease: cubic-bezier(.16, .82, .19, 1);
   }
   [data-arrival="back"] {
-    --arrival-x: -12px;
-    --arrival-art-x: -17px;
+    --arrival-direction: -1;
   }
-  [data-arrival] :is(h1, .pick-context) {
-    animation: menuo-heading 285ms var(--arrival-ease) backwards;
+  [data-arrival] h1 {
+    --lift: 10px;
+    --ink: .60;
+    animation: menuo-lift 220ms var(--arrival-ease) backwards,
+               menuo-fade 120ms ease-out backwards;
+  }
+  [data-arrival] :is(.pick-context, .panel-title > p, .intro-copy > p, .intro-copy > .ornament, .rv-intro > p, .rv-completed > p) {
+    --lift: 10px;
+    animation: menuo-lift 220ms var(--arrival-ease) backwards;
   }
   [data-arrival] :is(.hero-art, .pick-cover img, .ticket-art, .format-art, .ticket-illustration) {
-    animation: menuo-engraving 335ms var(--arrival-ease) backwards;
+    --lift: 14px;
+    --ink: .38;
+    animation: menuo-lift 242ms var(--arrival-ease) 6ms backwards,
+               menuo-fade 140ms ease-out 6ms backwards;
   }
   [data-arrival] :is(.service-grid, .format-list, .choice-list, .extras-grid, .draft-rows, .rv-summary, .rv-form, .rv-receipt, .fact-rule) {
-    animation: menuo-ink 260ms 25ms var(--arrival-ease) backwards;
+    --ink: .91;
+    animation: menuo-fade 125ms ease-out 16ms backwards;
   }
-  @keyframes menuo-heading {
-    from { opacity: .72; transform: translate3d(var(--arrival-x), 0, 0); }
-    to { opacity: 1; transform: none; }
+  [data-arrival] :is(.f-name, .f-price, .choice > span:first-child, .extra > div:first-child, .draft-row, .rv-row dd, .rv-receipt > span) {
+    --lift: 6px;
+    animation: menuo-lift 200ms var(--arrival-ease) 16ms backwards;
   }
-  @keyframes menuo-engraving {
-    from { opacity: .74; transform: translate3d(var(--arrival-art-x), 0, 0) scale(.985); }
-    to { opacity: 1; transform: none; }
+  @keyframes menuo-lift {
+    from { transform: translate3d(0, calc(var(--lift) * var(--arrival-direction)), 0); }
+    to { transform: none; }
   }
-  @keyframes menuo-ink {
-    from { opacity: .78; }
+  @keyframes menuo-fade {
+    from { opacity: var(--ink); }
     to { opacity: 1; }
   }
+}
+
+/* A cor acompanha o serviço mesmo quando filtros ou páginas mudam sua posição. */
+[data-service-theme="coffee"], .service-card[data-v="coffee"] {
+  --service-paper: #e5e9dc; --service-ink: #304639; --service-panel: #173c31; --engraving-hue: 0deg;
+}
+[data-service-theme="cafe"], .service-card[data-v="cafe"] {
+  --service-paper: #efe5d2; --service-ink: #654d30; --service-panel: #503a29; --engraving-hue: -8deg;
+}
+[data-service-theme="brunch"], .service-card[data-v="brunch"] {
+  --service-paper: #efdfd5; --service-ink: #64493e; --service-panel: #684236; --engraving-hue: -23deg;
+}
+[data-service-theme="inbox"], .service-card[data-v="inbox"] {
+  --service-paper: #e1e7e4; --service-ink: #3e514e; --service-panel: #304d51; --engraving-hue: 114deg;
+}
+[data-service-theme="buffet"], .service-card[data-v="buffet"] {
+  --service-paper: #eddeba; --service-ink: #594d2d; --service-panel: #544424; --engraving-hue: 6deg;
+}
+[data-service-theme="inglesa"], .service-card[data-v="inglesa"] {
+  --service-paper: #d9e1ed; --service-ink: #424d68; --service-panel: #37465d; --engraving-hue: 153deg;
+}
+[data-service-theme="churrasco"], .service-card[data-v="churrasco"] {
+  --service-paper: #edcdb8; --service-ink: #734631; --service-panel: #683b29; --engraving-hue: -18deg;
+}
+[data-service-theme="bbq"], .service-card[data-v="bbq"] {
+  --service-paper: #d8d5d2; --service-ink: #524849; --service-panel: #40383c; --engraving-hue: -39deg;
+}
+[data-service-theme="italia"], .service-card[data-v="italia"] {
+  --service-paper: #dfe6bd; --service-ink: #4f592e; --service-panel: #48532e; --engraving-hue: 25deg;
+}
+[data-service-theme="feijoada"], .service-card[data-v="feijoada"] {
+  --service-paper: #dfcabe; --service-ink: #654936; --service-panel: #523a32; --engraving-hue: -9deg;
+}
+[data-service-theme="coquetel"], .service-card[data-v="coquetel"] {
+  --service-paper: #eacfd8; --service-ink: #683e51; --service-panel: #61374a; --engraving-hue: -67deg;
+}
+[data-service-theme="antepastos"], .service-card[data-v="antepastos"] {
+  --service-paper: #cfded3; --service-ink: #3b5748; --service-panel: #304f41; --engraving-hue: 70deg;
+}
+[data-service-theme="infantil"], .service-card[data-v="infantil"] {
+  --service-paper: #e5d3e9; --service-ink: #624667; --service-panel: #5a3c60; --engraving-hue: -93deg;
+}
+[data-service-theme="drinks"], .service-card[data-v="drinks"] {
+  --service-paper: #cce3e6; --service-ink: #31585f; --service-panel: #29515b; --engraving-hue: 118deg;
+}
+
+.service-card[data-v] {
+  --card: var(--service-paper);
+  --cardInk: var(--service-ink);
+}
+
+/* O cabeçalho e as abas do catálogo mantêm a identidade geral da Menuo. */
+body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom .actions),
+.rv-page[data-service-theme]:not([data-service-theme="coffee"]) {
+  --green: var(--service-panel);
+  --muted: var(--service-ink);
+  --line: color-mix(in srgb, var(--service-ink) 30%, var(--paper));
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .flow .ticket {
+  color: #fffaf1;
+  background: var(--service-panel);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .flow .ticket::before {
+  border-color: color-mix(in srgb, var(--service-paper) 41%, transparent);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .ticket-illustration {
+  filter: grayscale(1) invert(1) sepia(.68) saturate(1.25) hue-rotate(var(--engraving-hue));
+  mix-blend-mode: screen;
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .ticket-art {
+  filter: grayscale(1) contrast(1.7) sepia(.68) saturate(1.25) hue-rotate(var(--engraving-hue));
+  mix-blend-mode: screen;
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .flow :is(.panel-title h1, .fact-rule b, .draft-row b) {
+  color: var(--service-panel);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .flow :is(.fact-rule + p, .notice) {
+  color: var(--service-ink);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) .flow .active-notice {
+  background: var(--service-paper);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) #bottom .cta:hover:not(:disabled):not([aria-disabled=true]) {
+  background: color-mix(in srgb, var(--service-panel) 88%, black);
+}
+body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) button:focus-visible {
+  outline-color: var(--service-panel);
+}
+
+#overlay[data-service-theme]:not([data-service-theme="coffee"]):has(.ol-gallery) {
+  --ol-paper: color-mix(in srgb, var(--service-paper) 62%, #fffcf5);
+  --ol-accent: var(--service-ink);
+  --ol-muted: var(--service-ink);
+  --ol-line: color-mix(in srgb, var(--service-ink) 37%, var(--service-paper));
+}
+#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-frame {
+  background: color-mix(in srgb, var(--service-panel) 80%, black);
+}
+#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery :is(.ol-title, .ol-btn) {
+  color: var(--service-panel);
+}
+#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-btn:hover {
+  background: var(--service-paper);
+}
+#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-btn:focus-visible {
+  outline-color: var(--service-panel);
+}
+
+.rv-page[data-service-theme]:not([data-service-theme="coffee"]) {
+  --rv-green: var(--service-panel);
+  --rv-accent: var(--service-ink);
+  --rv-line: color-mix(in srgb, var(--service-ink) 31%, var(--paper));
+}
+:is(.rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-service,
+    .rv-service[data-service-theme]:not([data-service-theme="coffee"])) {
+  background: var(--service-panel);
+  color: #fffaf2;
+}
+:is(.rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-service,
+    .rv-service[data-service-theme]:not([data-service-theme="coffee"])) :is(.rv-kicker, .rv-price, .rv-pager > span) {
+  color: var(--service-paper);
+}
+:is(.rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-service,
+    .rv-service[data-service-theme]:not([data-service-theme="coffee"])) :is(.rv-edit,.rv-remove,.rv-arrow) {
+  border-color: color-mix(in srgb, var(--service-paper) 59%, var(--service-panel));
+}
+@media (hover: hover) {
+  :is(.rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-service,
+      .rv-service[data-service-theme]:not([data-service-theme="coffee"])) :is(.rv-edit, .rv-remove, .rv-arrow:enabled):hover {
+    background: color-mix(in srgb, var(--service-panel) 84%, var(--service-paper));
+  }
+  .rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-primary:hover {
+    background: color-mix(in srgb, var(--service-panel) 88%, black);
+  }
+  .rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-actions .rv-secondary:hover {
+    background: var(--service-paper);
+  }
+}
+
+.brand { width: 122px; }
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .top-inner { gap: 8px; }
+  .top-tools button { padding-inline: 6px; gap: 5px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 760px) {
+  .brand { width: 101px; }
+  .top-inner { gap: 8px; }
+  .top-tools { gap: 5px; }
+  .top-tools button,
+  .top-tools .my-event {
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    height: 44px;
+    min-height: 44px;
+    gap: 5px;
+    padding-inline: 9px;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .top-tools button::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4px 0;
+    border: 1px solid #bec6b6;
+    border-radius: 7px;
+    pointer-events: none;
+  }
+  .top-tools #photos::before { background: #e8ecdf; border-color: transparent; }
+  .top-tools button:hover { background: transparent; }
+  .top-tools button:hover::before { background: #e2e7d9; }
+  .top-tools #photos:hover::before { background: #dce3d3; }
+  .top-tools .my-event b {
+    width: auto;
+    min-width: 17px;
+    height: 17px;
+    padding-inline: 3px;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  body[data-screen="home"] .footer-inner { min-height: 44px; height: 44px; }
+  body[data-screen="home"] .footer-help { display: inline-flex; align-items: center; }
+  body[data-screen="home"] .footer-inner .linkbtn {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  /* A faixa liberada pelo rodapé amplia só a janela de rolagem da lista. */
+  .home .service-grid { --gallery-viewport-gain: calc(10px / 1.51); }
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  .brand { width: 89px; }
+  .home .service-grid { --gallery-viewport-gain: calc(4px / 1.43); }
+}
+@media (max-width: 375px) {
+  .top-inner { gap: 5px; }
+  .top-tools { gap: 3px; }
+  .top-tools button, .top-tools .my-event { padding-inline: 6px; gap: 4px; font-size: 12.5px; }
+}
+@media (max-width: 340px) {
+  .brand { width: 94px; }
+  .top-tools .my-event > .ico { display: none; }
+  .top-tools button, .top-tools .my-event { font-size: 12px; }
+  body[data-screen="home"] .footer-inner .linkbtn { gap: 5px; }
+}
+@media (max-width: 340px) and (max-height: 690px) {
+  .brand { width: 89px; }
+}
+@media (max-width: 315px) {
+  .top-inner { padding-inline: 10px; gap: 4px; }
+  .top-tools button, .top-tools .my-event { padding-inline: 4px; gap: 3px; }
+  .top-tools .my-event b { min-width: 15px; height: 15px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .home .service-grid { --gallery-viewport-gain: 1px; }
+  .brand { width: 84px; }
+  .top-tools button, .top-tools .my-event { height: 40px; min-height: 40px; }
+  body[data-screen="home"] .footer-inner { height: 40px; min-height: 40px; }
+  body[data-screen="home"] .footer-inner .linkbtn { min-height: 40px; }
 }
 </style></head>
 <body>
@@ -851,6 +1105,8 @@ function icon(name) {
   }
 
   function render(moveFocus=true) {
+    if (kind === "gallery" && !picker) dialog.dataset.serviceTheme = serviceId;
+    else delete dialog.dataset.serviceTheme;
     if (kind === "gallery") renderGallery();
     else if (kind === "guide") renderGuide();
     else renderHelp();
@@ -861,6 +1117,7 @@ function icon(name) {
     if (!dialog?.open) return;
     const original = opener;
     dialog.close();
+    delete dialog.dataset.serviceTheme;
     if (restore && original?.isConnected) original.focus({ preventScroll: true });
   }
 
@@ -1025,7 +1282,7 @@ function icon(name) {
            <button type="button" class="rv-remove" data-a="rv-remove" aria-label="${removeLabel}" title="${removeLabel}">
              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16m-11-3h6l1 3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg>
            </button></div>`;
-    return `<section class="rv-page rv-event">
+    return `<section class="rv-page rv-event" data-service-theme="${h.escape(service.id)}">
       <div class="rv-intro"><h1>Seu evento</h1><p>Confira a seleção antes de preparar o pedido.</p></div>
       <div class="rv-summary">
         <div class="rv-service">${serviceCard}</div>
@@ -1395,6 +1652,8 @@ function footer(){
 }
 const screens={home,formats:formatPage,pick:pickPage,extras:extraPage,other:otherPage,draft:draftPage};
 function render(){
+ if(['formats','pick','extras','other','draft'].includes(state.screen))document.body.dataset.serviceTheme=state.serviceId;
+ else delete document.body.dataset.serviceTheme;
  const active=document.activeElement, activeAction=active?.dataset?.a, activeVal=active?.dataset?.v;
  chrome();
  main.innerHTML=screens[state.screen]?screens[state.screen]():window.ReviewUI.render(state,helpers);
