@@ -458,12 +458,15 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
 }
 
 .home .service-grid {
+  --catalog-tail: 0px;
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  grid-auto-rows: 100%;
+  padding-block-end: var(--catalog-tail);
+  grid-auto-rows: calc(100% + var(--catalog-tail));
   scrollbar-width: none;
 }
+.home .service-grid:has(> :nth-child(5)) { --catalog-tail: 2px; }
 .home .service-grid::-webkit-scrollbar { display: none; }
 .home .service-card:focus-visible { outline-offset: -4px; }
 .home .catalog-bottom { height: 33px; min-height: 33px; gap: 8px; }
@@ -482,16 +485,19 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
 }
 .catalog-extra { height: 100%; gap: 5px; }
 .catalog-shortcut { text-decoration: underline; text-underline-offset: 3px; }
+.catalog-shortcut, .catalog-more, .catalog-start { position: relative; }
+.catalog-shortcut::after, .catalog-more::after, .catalog-start::after { content: ''; position: absolute; inset: -2px 0; }
+.catalog-forward { display: inline-flex; align-items: center; gap: 4px; }
 .catalog-more .ico { transform: rotate(90deg); height: 1em; width: 1em; }
 .catalog-more:hover, .catalog-start:hover { text-decoration: underline; text-underline-offset: 3px; }
-.catalog-start { display: none; }
-.home[data-catalog-end=true] :is(.catalog-extra, .catalog-more) { display: none; }
-.home[data-catalog-end=true] .catalog-start { display: inline-flex; }
+.catalog-start, .catalog-rewind { display: none; }
+.home[data-catalog-end=true] :is(.catalog-extra, .catalog-forward) { display: none; }
+.home[data-catalog-end=true] :is(.catalog-start, .catalog-rewind) { display: inline-flex; }
 @media (min-width: 761px) and (max-width: 900px) {
   .catalog-head .tabs button { padding-inline: 10px; gap: 5px; }
 }
 @media (max-width: 760px) {
-  .home .service-grid { grid-auto-rows: calc((100% - 8px) / 2); }
+  .home .service-grid { grid-auto-rows: calc((100% + var(--catalog-tail) - 8px) / 2); }
   .home .catalog-bottom { height: 23px; min-height: 23px; }
   .catalog-head .tabs button { flex: 1 1 auto; padding-inline: 6px; white-space: nowrap; }
 }
@@ -512,7 +518,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   .home .catalog-bottom { height: 20px; min-height: 20px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .home .service-grid { grid-auto-rows: 100%; }
+  .home .service-grid { grid-auto-rows: calc(100% + var(--catalog-tail)); }
   .home .catalog-bottom { height: 20px; min-height: 20px; }
 }
 @media (max-width: 760px) and (max-height: 500px) and (orientation: landscape) {
@@ -1282,11 +1288,13 @@ function catalogFoot(services){
   const names=services.slice(4).map(s=>action('service','catalog-shortcut',esc(s.name),s.id,'aria-label="Escolher '+esc(s.name)+'"')).join('<span aria-hidden="true">·</span>');
   return count+'<div class="catalog-extra"><span>Veja também</span>'+names+'</div>'+start;
  }
- return count+action('catalog-more','catalog-more','Role para ver mais '+icon('right'),'','aria-label="Ver mais serviços na lista"')+start;
+ return count+action('catalog-more','catalog-more','<span class="catalog-forward">Role para ver mais '+icon('right')+'</span><span class="catalog-rewind">Voltar ao início</span>','','aria-label="Ver mais serviços na lista"');
 }
 function reflectCatalogScroll(grid){
  const atEnd=grid.scrollTop>0 && grid.scrollTop+grid.clientHeight>=grid.scrollHeight-2;
- grid.closest('.home').dataset.catalogEnd=String(atEnd);
+ const home=grid.closest('.home');
+ home.dataset.catalogEnd=String(atEnd);
+ home.querySelector('.catalog-more')?.setAttribute('aria-label',atEnd?'Voltar ao início da lista':'Ver mais serviços na lista');
  catalogPositions.set(state.group,grid.scrollTop);
 }
 function showCatalogGroup(group){
@@ -1449,7 +1457,8 @@ document.addEventListener('click',e=>{
  case 'catalog-more':
  case 'catalog-start':{
   const grid=main.querySelector('.service-grid');
-  grid.scrollTo({top:a==='catalog-start'?0:grid.scrollTop+grid.clientHeight+parseFloat(getComputedStyle(grid).rowGap),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  const atEnd=grid.closest('.home').dataset.catalogEnd==='true';
+  grid.scrollTo({top:atEnd?0:grid.scrollTop+grid.clientHeight+parseFloat(getComputedStyle(grid).rowGap),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   break;
  }
  case 'service':selectService(v);break;
