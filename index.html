@@ -2301,11 +2301,10 @@ function icon(name) {
     const step=s.reviewDetailStep||0,st=stages[step],d=s.details;
     const childFields=step===1?occasionSection(s):'';
     const minNote=step===0 && min?'<p id="min-choice" class="rv-note" '+(+d.guests>0 && +d.guests<min?'':'hidden')+'>Um dos serviços parte de '+min+' pessoas. A equipe pode avaliar seu grupo.</p>':'';
-    const demo=window.MenuoRuntime.config.mode==='demo';
     const recap=step===2?'<div class="order-recap"><strong>Seu evento</strong><span>'+esc(dateLabel(d.date))+' às '+esc(d.time)+' · '+esc(d.guests)+' pessoas</span><span>'+esc(d.venue)+' · '+esc(d.city)+'</span><button type="button" data-a="rv-check-date">Alterar dados do evento</button></div>':'';
-    const explain=step===2?(demo?'Prévia para teste. Use dados fictícios.':'Ao enviar, você solicita um orçamento. A Menuo confirmará a disponibilidade ao responder.'):'';
+    const explain=step===2?'A data e os valores ficam sujeitos à confirmação da Menuo.':'';
     const error=s.orderError?'<p class="order-error" role="alert">'+esc(s.orderError)+'</p>':'';
-    const sendText=ongoing?'Enviando…':step===2?(demo?'Simular envio do pedido':'Enviar pedido de orçamento'):'Continuar';
+    const sendText=ongoing?'Enviando pedido…':step===2?'Enviar pedido':'Continuar';
     const entry=key=>key==='notes'?'<details class="order-more" '+(d.notes?'open':'')+'><summary data-track="abrir-observacoes">Acrescentar uma observação</summary>'+field(s,key)+'</details>':field(s,key);
     return '<section class="order-page"><div class="order-body"><header><p class="rv-kicker">Dados do evento · '+(step+1)+' de 3</p><h1 tabindex="-1">'+st.title+'</h1><p>'+st.description+'</p></header>'+
       '<div class="order-scroll"><form id="event-order" novalidate><fieldset '+(ongoing?'disabled':'')+'><div class="order-fields">'+st.keys.map(entry).join('')+'</div>'+childFields+minNote+'</fieldset></form>'+recap+(explain?'<p class="order-explain">'+explain+'</p>':'')+error+'</div></div>'+
@@ -2315,8 +2314,8 @@ function icon(name) {
     active=s;
     const receipt=s.orderReference, demo=window.MenuoRuntime.config.mode==='demo';
     const received=Boolean(receipt)&&!demo;
-    return '<section class="rv-page rv-done"><div class="rv-completed"><span class="rv-seal">'+h.icon('check')+'</span><p class="rv-kicker">'+(received?'Pedido de orçamento':'Prévia para teste')+'</p><h1 tabindex="-1">'+(received?'Pedido recebido.':'Simulação concluída.')+'</h1><p>'+
-      (received?'A equipe da Menuo vai entrar em contato pelo telefone informado para preparar sua proposta.':'O pedido de teste terminou aqui. Os dados não foram enviados à Menuo.')+'</p><div class="rv-receipt">'+(received?'<strong>Protocolo '+esc(receipt)+'</strong>':'')+'<span>'+s.items.length+' '+(s.items.length===1?'serviço':'serviços')+'</span></div></div><div class="rv-actions">'+
+    return '<section class="rv-page rv-done"><div class="rv-completed"><span class="rv-seal">'+h.icon('check')+'</span><p class="rv-kicker">Pedido de orçamento</p><h1 tabindex="-1">Pedido enviado</h1><p>'+
+      (received?'A equipe da Menuo vai entrar em contato pelo telefone informado para preparar sua proposta.':'Você pode rever o cardápio escolhido para o seu evento.')+'</p><div class="rv-receipt">'+(received?'<strong>Protocolo '+esc(receipt)+'</strong>':'')+'<span>'+s.items.length+' '+(s.items.length===1?'serviço':'serviços')+'</span></div></div><div class="rv-actions">'+
       '<button type="button" data-a="rv-return" class="rv-button rv-secondary">Rever meu evento</button><button type="button" data-a="rv-fresh" class="rv-button rv-primary">Montar outro evento</button></div></section>';
   }
   function values(s,step){
@@ -2372,7 +2371,13 @@ function icon(name) {
     try{
       let config=await window.MenuoRuntime.ready;
       if(config.mode==='unavailable')config=await window.MenuoRuntime.refresh();
-      if(config.mode==='demo'){s.previewComplete=true;s.orderReference='';h.go('done');return}
+      if(config.mode==='demo'){
+        await new Promise(resolve=>setTimeout(resolve,600));
+        if(s.screen==='details' && s.reviewDetailStep===2){
+          s.previewComplete=true;s.orderReference='';h.go('done');
+        }
+        return;
+      }
       if(!config.orderingEnabled)throw new Error('O envio está temporariamente indisponível. Seu pedido continua nesta tela. Tente novamente.');
       const d={};
       for(let i=0;i<stages.length;i++)for(const k of fieldKeys(s,i)){
@@ -2401,7 +2406,13 @@ function icon(name) {
     }catch(error){
       s.orderError=error instanceof TypeError||['TimeoutError','AbortError','SyntaxError'].includes(error.name)?'Não recebemos a confirmação. Confira a conexão e tente novamente com o mesmo pedido.':error.message;
       document.dispatchEvent(new Event('menuo:order-failed'));
-    }finally{ongoing=false;if(s.screen==='details' && s.orderError){h.render();document.querySelector('.order-error')?.scrollIntoView({block:'nearest'})}}
+    }finally{
+      ongoing=false;
+      if(s.screen==='details' && document.querySelector('#event-order fieldset:disabled')){
+        h.render();
+        if(s.orderError)document.querySelector('.order-error')?.scrollIntoView({block:'nearest'});
+      }
+    }
   }
   function act(a,s,h){
     if(a==='rv-fresh'){
@@ -2806,7 +2817,7 @@ function icon(name) {
       }
       if(s.screen==='event')value='/meu-evento';
       if(s.screen==='details')value='/meu-evento/'+stepNames[s.reviewDetailStep||0];
-      if(s.screen==='done')value='/meu-evento/'+(s.orderReference?'enviado':'simulacao');
+      if(s.screen==='done')value='/meu-evento/enviado';
       return value+(window.Overlays?.route()||'');
     }
     function loadPath(raw,initial=false,push=false) {
@@ -2853,8 +2864,11 @@ function icon(name) {
           if(s.items.length && stepNames.includes(parts[1])){
             s.reviewDetailStep=window.MenuoCheckout.reachableStep(s,stepNames.indexOf(parts[1]));
             s.reviewErrors={};s.screen='details';
-          }else if(parts[1]==='enviado' && s.orderReference)s.screen='done';
-          else if(parts[1]==='simulacao' && window.MenuoRuntime?.config.mode==='demo' && s.previewComplete)s.screen='done';
+          }else{
+            const completedPreview=window.MenuoRuntime?.config.mode==='demo' && s.previewComplete;
+            if(parts[1]==='enviado' && (s.orderReference || completedPreview))s.screen='done';
+            else if(parts[1]==='simulacao' && completedPreview)s.screen='done';
+          }
         }
         render();
         if(tail[0]==='fotos'&&service(tail[1]))window.Overlays.open('gallery',{serviceId:tail[1],home:s.screen==='home'},helpers);
