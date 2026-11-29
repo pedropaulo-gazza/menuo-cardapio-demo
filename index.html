@@ -1933,6 +1933,26 @@ function icon(name) {
     cocktails:['dk-drinks']
   };
   const byId=new Map(Object.entries(groups).flatMap(([key,ids])=>ids.map(id=>[id,key])));
+  // Laços de buril que acompanham o volume de cada forma. A segunda direção
+  // aparece apenas na sombra. No tamanho mini restam os contornos principais.
+  const cuts=Array.from({length:30},(_,i)=>{
+    const x=(i-13)*.06;
+    return 'M'+x.toFixed(2)+' 1.1q.30-.36.58-1.2';
+  }).join('');
+  const crossCuts=Array.from({length:16},(_,i)=>{
+    const y=.45+i*.057;
+    return 'M-.02 '+y.toFixed(2)+'q.16.10.34.28';
+  }).join('');
+  function platePattern(id){
+    return '<linearGradient id="'+id+'-tone" gradientUnits="userSpaceOnUse" x1="0" y1=".9" x2=".91" y2=".18">'+
+      '<stop stop-color="white" stop-opacity=".93"/><stop offset=".32" stop-color="white" stop-opacity=".70"/>'+
+      '<stop offset=".53" stop-color="white" stop-opacity=".12"/><stop offset=".7" stop-color="white" stop-opacity=".03"/>'+
+      '<stop offset="1" stop-color="white" stop-opacity=".47"/></linearGradient>'+
+      '<pattern id="'+id+'-cuts" width="1" height="1" patternContentUnits="objectBoundingBox">'+
+      '<rect width="1" height="1" fill="black"/><g class="engraving-detail" fill="none" stroke-linecap="round">'+
+      '<path d="'+cuts+'" stroke="url(#'+id+'-tone)" stroke-width=".009"/>'+
+      '<path d="'+crossCuts+'" stroke="white" stroke-opacity=".48" stroke-width=".006"/></g></pattern>';
+  }
   let serial=0;
 
   window.menuoCategoryArt = category => {
@@ -1940,8 +1960,8 @@ function icon(name) {
     if(!key)return '';
     const id='menuo-category-print-'+(++serial);
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" data-category-art="'+key+'" aria-hidden="true" focusable="false">'+
-      '<defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="112" style="mask-type:luminance">'+
-      '<g stroke="white" fill="black" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">'+
+      '<defs>'+platePattern(id)+'<mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="112" style="mask-type:luminance">'+
+      '<g stroke="white" fill="url(#'+id+'-cuts)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
       art[key]+'</g></mask></defs><rect width="160" height="112" fill="currentColor" mask="url(#'+id+')"/></svg>';
   };
 })();
