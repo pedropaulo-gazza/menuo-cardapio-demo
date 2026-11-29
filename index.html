@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17392f"><title>Menuo Gastronomia · Cardápio do evento</title><style>@font-face {
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#000000"><title>Menuo Gastronomia · Cardápio do evento</title><style>@font-face {
   font-family: 'Baskervville';
   font-style: italic;
   font-weight: 400;
@@ -759,7 +759,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
   --cardInk: var(--service-ink);
 }
 
-/* O cabeçalho e as abas do catálogo mantêm a identidade geral da Menuo. */
+/* A montagem de cada serviço usa as mesmas tintas da capa no catálogo. */
 body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom .actions),
 .rv-page[data-service-theme]:not([data-service-theme="coffee"]) {
   --green: var(--service-panel);
@@ -839,15 +839,103 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
       .rv-service[data-service-theme]:not([data-service-theme="coffee"])) :is(.rv-edit, .rv-remove, .rv-arrow:enabled):hover {
     background: color-mix(in srgb, var(--service-panel) 84%, var(--service-paper));
   }
-  .rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-primary:hover {
-    background: color-mix(in srgb, var(--service-panel) 88%, black);
+}
+
+/* O evento pode reunir diferentes serviços. Os controles gerais usam a marca
+   e o cabeçalho acompanha a paleta somente durante a montagem de um serviço. */
+body {
+  --brand-black: #24211d;
+  --brand-gold: #85612d;
+  --brand-champagne: #f1e7d2;
+  --brand-rule: #c8b898;
+  --chrome-ink: var(--service-panel, var(--brand-black));
+  --chrome-accent: var(--service-ink, var(--brand-gold));
+  --chrome-paper: var(--service-paper, var(--brand-champagne));
+  --chrome-line: color-mix(in srgb, var(--chrome-accent) 42%, var(--paper));
+}
+body:not([data-service-theme]) { --green: var(--brand-black); --ink: var(--brand-black); }
+.home .intro { background: #141312; }
+.home .intro p { color: #e4daca; }
+/* A densidade da tinta desenha a gravura sobre o preto, inclusive nas bordas. */
+.home .intro .hero-art { filter: url(#tinta-dourada-banner); mix-blend-mode: normal; }
+.top, #mobile-progress { --green: var(--chrome-ink); }
+.top .top-tools button { color: var(--chrome-ink); }
+.top .my-event, .top .milestone b { border-color: var(--chrome-line); }
+.top .my-event b, .top .milestone.complete b {
+  background: var(--chrome-paper); color: var(--chrome-accent);
+}
+.top .milestone.current b { border-color: var(--chrome-ink); }
+#mobile-progress .mob-track i { background: var(--chrome-paper); }
+#mobile-progress .mob-track .on { background: var(--chrome-accent); }
+/* O fundo bege emoldura o banner preto; o dourado identifica o filtro ativo. */
+body[data-screen="home"] {
+  --line: #d9d0bf;
+  --muted: #675f51;
+  --home-gold: #e1bf83;
+}
+body[data-screen="home"] .top-tools #photos {
+  --header-fill: var(--brand-champagne);
+  --header-hover: #e8d8b9;
+}
+body[data-screen="home"] .top-tools .my-event {
+  --header-fill: #e9cea0;
+  --header-hover: var(--home-gold);
+}
+body[data-screen="home"] .milestone b { color: var(--muted); }
+body[data-screen="home"] .milestone.current b {
+  border-color: var(--brand-gold); background: var(--home-gold); color: var(--brand-black);
+}
+body[data-screen="home"] button:focus-visible { outline-color: var(--brand-gold); }
+.home .tabs { background: #f2ede3; border-color: #d6cbb6; }
+.home .tabs button:not([aria-pressed="true"]) { color: #514839; }
+.home .tabs button:not([aria-pressed="true"]):hover { background: #e6dac4; }
+.home .tabs button[aria-pressed="true"] { background: var(--home-gold); color: var(--brand-black); }
+.home .service-card .round-arrow { color: #6b4d22; border-color: #977742; }
+.home .service-card:is(:focus-visible,:hover,:active) { border-color: #78551e; }
+.home .service-card:is(:focus-visible,:hover,:active) .round-arrow { background: #e7c789; color: #24211d; }
+body[data-screen="home"] .service-card:focus-visible { outline: 3px solid #78551e; }
+@media (min-width: 761px) {
+  .top .top-tools button { background: var(--header-fill, transparent); }
+  .top .top-tools button:hover { background: var(--header-hover, var(--chrome-paper)); }
+}
+@media (max-width: 760px) {
+  .top .top-tools button::before { background: var(--header-fill, transparent); border-color: var(--chrome-line); }
+  .top .top-tools #photos::before { background: var(--header-fill, var(--chrome-paper)); border-color: transparent; }
+  .top .top-tools button:hover::before, .top .top-tools #photos:hover::before {
+    background: var(--header-hover, color-mix(in srgb, var(--chrome-accent) 13%, var(--chrome-paper)));
   }
-  .rv-page[data-service-theme]:not([data-service-theme="coffee"]) .rv-actions .rv-secondary:hover {
-    background: var(--service-paper);
-  }
+}
+body .order-page, body .rv-done, body .rv-empty, .rv-event .rv-actions {
+  --rv-green: var(--brand-black); --rv-ink: var(--brand-black);
+  --rv-line: #d7cbb7; --rv-accent: var(--brand-gold); --rv-muted: #645d50;
+}
+.order-page .rv-primary, .rv-page .rv-actions .rv-primary { border-color: var(--brand-gold); }
+.order-page .rv-primary svg, .rv-page .rv-actions .rv-primary svg { color: #e8cb90; }
+.order-page .order-recap, .rv-done .rv-seal {
+  background: var(--brand-champagne); color: var(--brand-black); border-color: var(--brand-rule);
+}
+.rv-done .rv-seal { color: var(--brand-gold); }
+.order-page .order-field :is(input,select,textarea):not([aria-invalid="true"]) { border-color: var(--brand-rule); }
+body .measurement-notice { color: var(--brand-black); background: var(--brand-champagne); }
+body .measurement-notice button { border-color: var(--brand-rule); }
+@media (hover: hover) {
+  .order-page .rv-primary:hover, .rv-page .rv-actions .rv-primary:hover { background: #383129; }
+  .order-page .rv-secondary:hover, .rv-page .rv-actions .rv-secondary:hover { background: var(--brand-champagne); }
 }
 
 .brand { width: 122px; }
+.brand[href] { min-height: 44px; text-decoration: none; }
+.brand[href]:focus-visible { outline: 2px solid #916a30; outline-offset: 3px; border-radius: 3px; }
+#resume-bar { color: #342d24; background: #f1e8d6; border-bottom: 1px solid #d8c8ac; }
+#resume-bar[hidden] { display: none; }
+#resume-bar > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 var(--pad); margin: auto; max-width: 1640px; min-height: 44px; }
+#resume-bar span { font-size: 13px; }
+#resume-bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; border: 0; color: #49361c; background: transparent; font-weight: 650; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+#resume-bar svg { width: 15px; height: 15px; }
+@media (max-width: 760px) {
+  #mobile-progress:has(+ #resume-bar:not([hidden])) { display: none; }
+  #resume-bar span, #resume-bar button { font-size: 12px; }
+}
 
 @media (min-width: 761px) and (max-width: 900px) {
   .top-inner { gap: 8px; }
@@ -864,8 +952,8 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
     flex: none;
     height: 44px;
     min-height: 44px;
-    gap: 5px;
-    padding-inline: 9px;
+    gap: 4px;
+    padding-inline: 7px;
     border: 0;
     background: transparent;
     color: var(--green);
@@ -875,7 +963,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 4px 0;
+    inset: 6px 1px;
     border: 1px solid #bec6b6;
     border-radius: 7px;
     pointer-events: none;
@@ -908,7 +996,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
 @media (max-width: 375px) {
   .top-inner { gap: 5px; }
   .top-tools { gap: 3px; }
-  .top-tools button, .top-tools .my-event { padding-inline: 6px; gap: 4px; font-size: 12.5px; }
+  .top-tools button, .top-tools .my-event { padding-inline: 5px; gap: 3px; font-size: 12.5px; }
 }
 @media (max-width: 340px) {
   .brand { width: 94px; }
@@ -930,6 +1018,9 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
   .top-tools button, .top-tools .my-event { height: 40px; min-height: 40px; }
   body[data-screen="home"] .footer-inner { height: 40px; min-height: 40px; }
   body[data-screen="home"] .footer-inner .linkbtn { min-height: 40px; }
+}
+@media (max-width: 760px) and (max-height: 500px) and (orientation: landscape) {
+  .top-inner, .top-tools button, .top-tools .my-event { min-height: 44px; }
 }
 
 .extra-page .work-panel > :not(.extras-scroll) {
@@ -1000,13 +1091,24 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
   border-radius: 5px;
   pointer-events: none;
 }
-.format-engraving {
+.format-art-stage {
+  position: relative;
   align-self: center;
+  flex-shrink: 0;
   width: 75%;
   height: clamp(52px,14vh,148px);
-  object-fit: contain;
+  opacity: .82;
   mix-blend-mode: lighten;
+  isolation: isolate;
+  pointer-events: none;
 }
+.engraving-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: inherit;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+}
+.engraving-layer.is-shown { opacity: 1; }
 .format-sheet-inner {
   display: flex;
   flex-direction: column;
@@ -1063,9 +1165,10 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
 }
 .format-sheet .metrics span { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
+  .engraving-layer { transition: opacity 280ms ease-in-out; }
   .format-changed { animation: menuo-format-in 185ms cubic-bezier(.18,.72,.24,1) backwards; }
   @keyframes menuo-format-in {
-    from { opacity: .18; transform: translateY(4px); }
+    from { opacity: .80; transform: translateY(3px); }
     to { opacity: 1; transform: none; }
   }
 }
@@ -1073,7 +1176,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
   .format-page { row-gap: 7px; }
   .format-sheet { padding: 20px; }
   .format-sheet-inner { gap: 11px; }
-  .format-engraving { height: 62px; }
+  .format-art-stage { height: 62px; }
   .format-copy { gap: 10px; }
   .format-heading h2 { font-size: 30px; }
   .format-heading p { font-size: 25px; margin-top: 4px; }
@@ -1113,7 +1216,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
   .format-heading h2 { font-size: clamp(25px,6.6vw,36px); }
   .format-heading p { margin-top: 5px; font-size: clamp(21px,5.5vw,28px); }
   .format-heading small { font-size: 12px; }
-  .format-engraving {
+  .format-art-stage {
     position: absolute;
     top: 0;
     right: 0;
@@ -1174,13 +1277,13 @@ body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) 
 @media (min-width: 761px) and (max-height: 500px) {
   .format-page { grid-template-columns: minmax(0,.95fr) minmax(0,1.15fr); }
   .format-sheet { padding: 16px; }
-  .format-engraving { position: absolute; top: 0; right: 0; width: 25%; height: 50px; }
+  .format-art-stage { position: absolute; top: 0; right: 0; width: 25%; height: 50px; }
   .format-heading { padding-right: 27%; }
   .format-composition ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 /* O mesmo seletor acompanha as paletas e o comprimento de cada cardápio. */
-.service-illus img, .pick-cover img, .hero-art, .format-engraving, .ticket-art {
+.service-illus img, .pick-cover img, .hero-art, .ticket-art {
   opacity: .94;
 }
 body[data-service-theme]:not([data-service-theme="coffee"]) .format-choice[aria-pressed="true"],
@@ -1197,7 +1300,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .format-sheet { scro
 body[data-service-theme]:not([data-service-theme="coffee"]) .format-sheet::before { content: none; }
 .format-composition ul + h3 { margin-top: 14px; }
 .format-heading h2, .format-composition li span { overflow-wrap: anywhere; min-width: 0; }
-.format-engraving[data-fallback] { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+.engraving-layer[data-fallback] { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
 .format-sheet:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .many-formats .format-list { overflow-y: auto; max-height: 63dvh; scrollbar-width: thin; }
 .many-formats .format-choice:focus-visible { outline-offset: -3px; }
@@ -1234,6 +1337,7 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .sheet-scroll-hint[h
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   gap: clamp(12px, 2.2vh, 24px); padding: clamp(8px, 2.4vh, 26px) 3px;
 }
+.order-body { display: contents }
 .order-page header { display: grid; gap: 8px; align-content: start }
 .order-page header h1 { font: 400 clamp(32px, 5vw, 68px)/1.04 var(--serif); letter-spacing: -.045em; margin: 0 }
 .order-page header p { margin: 0; color: var(--rv-muted); line-height: 1.45; font-size: 15px }
@@ -1242,6 +1346,17 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .sheet-scroll-hint[h
 .order-page fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
 .order-fields, #occasion-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px 12px }
 #occasion-fields:not(:empty) { margin-top: 14px }
+.order-group-label {
+  grid-column: 1/-1; margin: 0; padding-top: 12px; border-top: 1px solid var(--rv-line);
+  font: 600 14px/1.4 var(--sans);
+}
+.order-group-label small { font-size: 12px; font-weight: 400; color: var(--rv-muted) }
+.order-occasion-more { margin-top: 12px }
+.order-occasion-more[open] > .order-field { margin-top: 8px }
+#occasion-fields:has(.order-group-label) { row-gap: 8px }
+#occasion-fields :is(.order-children,.order-ageBand) {
+  grid-row: span 3; grid-template-rows: subgrid; row-gap: 5px;
+}
 .order-field { display: grid; align-content: start; gap: 6px; grid-column: 1/-1; min-width: 0 }
 .order-date,.order-time,.order-children,.order-ageBand { grid-column: auto }
 .order-field label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font: 600 14px/1.3 var(--sans) }
@@ -1266,6 +1381,18 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .sheet-scroll-hint[h
 .order-explain,.order-page .rv-note { font-size: 13px; line-height: 1.45; color: var(--rv-muted); margin: 10px 0 0 }
 .order-page .rv-actions { align-self: end }
 .order-page .rv-primary[disabled] { opacity: .7 }
+@media(max-width: 799px) {
+  .order-page { grid-template-rows: minmax(0,1fr) auto; padding-block: 5px 2px; gap: 9px }
+  .order-body {
+    display: grid; grid-template-columns: minmax(0,1fr); grid-auto-rows: max-content;
+    align-content: start; gap: clamp(15px,2.6dvh,22px);
+    min-height: 0; padding: 4px 5px 8px; margin-inline: -5px;
+    overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scroll-padding-block: 8px;
+  }
+  .order-scroll { overflow: visible; padding: 0; margin: 0 }
+  .order-field :is(input,select,textarea) { scroll-margin-block: 28px 8px }
+  .order-page .rv-actions { min-width: 0; margin: 0 }
+}
 @media(min-width: 800px) {
   .order-page { grid-template: minmax(0,1fr) auto / minmax(0,.92fr) minmax(0,1.08fr); align-items: center; gap: 22px clamp(36px,6vw,100px); padding-inline: 24px }
   .order-scroll { max-height: 100%; padding-block: 6px }
@@ -1309,15 +1436,21 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .sheet-scroll-hint[h
   .measurement-notice button { padding-inline: 6px; }
 }
 </style></head>
-<body>
+<body data-screen="home">
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+  <defs><filter id="tinta-dourada-banner" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0 0 0 0 .96  0 0 0 0 .83  0 0 0 0 .60  1.18 0 0 0 -.13"/>
+  </filter></defs>
+</svg>
 <div id="app">
 <header class="top"><div class="top-inner">
-<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="94 67 832 141" role="img" aria-label="Menuo"><path fill="currentColor" fill-rule="evenodd" d="M 96 134.375 C 96 170.331, 96.281 201.156, 96.625 202.875 L 97.250 206 115.125 206 L 133 206 133 163.816 C 133 123.071, 133.071 121.484, 135.090 117.315 C 142.547 101.909, 164.487 101.268, 173.041 116.206 L 175.500 120.500 175.790 163.115 L 176.080 205.731 181.290 206.357 C 188.028 207.166, 201.456 207.173, 207.311 206.371 L 211.901 205.742 212.201 163.121 L 212.500 120.500 215.277 115.777 C 224.079 100.801, 246.199 102.093, 253.359 118 C 255.304 122.321, 255.374 124.159, 255.113 164.250 L 254.842 206 261.671 206.129 C 269.952 206.285, 279.681 206.282, 286.750 206.120 L 292 206 291.992 163.750 C 291.984 116.739, 291.553 111.989, 286.303 101 C 279.422 86.598, 262.242 73.268, 246.294 69.957 C 230.331 66.643, 209.908 71.680, 196.785 82.168 L 194.070 84.339 188.069 80.129 C 173.801 70.121, 155.254 66.289, 141.409 70.489 C 135.280 72.348, 126.534 72.352, 113 70.500 C 107.225 69.710, 101.037 69.049, 99.250 69.032 L 96 69 96 134.375 M 379.347 70.095 C 367.713 72.038, 353.250 79.886, 343.730 89.421 C 314.509 118.686, 318.003 167.388, 351.124 192.469 C 374.191 209.937, 407.356 210.656, 431.187 194.205 C 438.151 189.398, 450.965 175.594, 450.993 172.869 C 451.003 171.949, 444.513 170.502, 426.824 167.479 L 411.149 164.801 405.324 167.057 C 392.890 171.875, 377.993 169.056, 369.987 160.370 C 367.677 157.864, 366.172 155.481, 366.643 155.074 C 367.115 154.668, 373.125 153.782, 380 153.106 C 406.295 150.522, 410.916 150.050, 425 148.511 C 432.975 147.640, 443.667 146.652, 448.761 146.316 C 460.585 145.536, 461.551 144.844, 461.323 137.326 C 460.021 94.356, 421.793 63.003, 379.347 70.095 M 492.467 73.371 C 491.722 78.339, 492.232 204.579, 493 205.310 C 493.275 205.571, 501.375 205.946, 511 206.143 L 528.500 206.500 529 163.500 C 529.542 116.894, 529.387 118.175, 535.262 111.847 C 543.252 103.240, 558.521 103.395, 566.702 112.166 C 571.892 117.730, 572 118.786, 572 163.968 L 572 206 589.955 206 L 607.909 206 608.564 202.511 C 610.013 194.784, 608.368 118.855, 606.613 112.500 C 601.337 93.390, 587.388 78.209, 569.320 71.912 C 561.916 69.332, 548.252 68.396, 541 69.972 C 531.462 72.046, 521.001 72.243, 508.330 70.589 C 492.125 68.473, 493.231 68.279, 492.467 73.371 M 640 111.340 C 640 166.287, 641.126 171.453, 656.725 188.042 C 671.078 203.307, 692.538 209.657, 712.339 204.500 C 719.462 202.645, 725.630 202.648, 738.500 204.512 C 744 205.309, 750.116 205.970, 752.090 205.981 L 755.681 206 756.239 140.750 C 756.546 104.862, 756.567 74.037, 756.285 72.250 L 755.773 69 737.936 69 L 720.099 69 719.800 111.830 L 719.500 154.661 716.495 159.580 C 709.534 170.977, 694.448 173.211, 684.122 164.372 C 676.852 158.149, 677 159.249, 677 111.599 L 677 69 658.500 69 L 640 69 640 111.340 M 840.362 70.981 C 823.610 75.373, 805.556 88.601, 797.553 102.346 C 786.011 122.170, 785.216 148.705, 795.552 169.102 C 803.314 184.421, 818.716 197.233, 836.500 203.165 C 847.797 206.933, 867.422 206.585, 879.118 202.407 C 899.236 195.222, 915.941 178.380, 922.156 159.015 C 925.139 149.718, 925.790 132.650, 923.546 122.561 C 915.419 86.033, 876.054 61.624, 840.362 70.981 M 847.324 106.379 C 824.205 113.942, 816.577 143.510, 833.403 160.337 C 848.965 175.898, 875.582 171.901, 885.497 152.513 C 891.604 140.573, 889.016 124.332, 879.457 114.611 C 871.770 106.792, 857.352 103.099, 847.324 106.379 M 381.500 107.222 C 372.909 110.267, 361.985 121.385, 364.808 124.208 C 365.446 124.846, 370.263 124.648, 378.643 123.639 C 385.714 122.789, 396.900 121.585, 403.500 120.965 C 410.100 120.345, 415.879 119.472, 416.343 119.026 C 418.718 116.739, 409.379 109.232, 401.500 107.096 C 396.504 105.741, 385.480 105.810, 381.500 107.222"/></svg>
-</div>
+<a class="brand" href="#/servicos" data-a="logo-home" aria-label="Menuo · página inicial"><svg xmlns="http://www.w3.org/2000/svg" viewBox="94 67 832 141" role="img" aria-label="Menuo"><path fill="currentColor" fill-rule="evenodd" d="M 96 134.375 C 96 170.331, 96.281 201.156, 96.625 202.875 L 97.250 206 115.125 206 L 133 206 133 163.816 C 133 123.071, 133.071 121.484, 135.090 117.315 C 142.547 101.909, 164.487 101.268, 173.041 116.206 L 175.500 120.500 175.790 163.115 L 176.080 205.731 181.290 206.357 C 188.028 207.166, 201.456 207.173, 207.311 206.371 L 211.901 205.742 212.201 163.121 L 212.500 120.500 215.277 115.777 C 224.079 100.801, 246.199 102.093, 253.359 118 C 255.304 122.321, 255.374 124.159, 255.113 164.250 L 254.842 206 261.671 206.129 C 269.952 206.285, 279.681 206.282, 286.750 206.120 L 292 206 291.992 163.750 C 291.984 116.739, 291.553 111.989, 286.303 101 C 279.422 86.598, 262.242 73.268, 246.294 69.957 C 230.331 66.643, 209.908 71.680, 196.785 82.168 L 194.070 84.339 188.069 80.129 C 173.801 70.121, 155.254 66.289, 141.409 70.489 C 135.280 72.348, 126.534 72.352, 113 70.500 C 107.225 69.710, 101.037 69.049, 99.250 69.032 L 96 69 96 134.375 M 379.347 70.095 C 367.713 72.038, 353.250 79.886, 343.730 89.421 C 314.509 118.686, 318.003 167.388, 351.124 192.469 C 374.191 209.937, 407.356 210.656, 431.187 194.205 C 438.151 189.398, 450.965 175.594, 450.993 172.869 C 451.003 171.949, 444.513 170.502, 426.824 167.479 L 411.149 164.801 405.324 167.057 C 392.890 171.875, 377.993 169.056, 369.987 160.370 C 367.677 157.864, 366.172 155.481, 366.643 155.074 C 367.115 154.668, 373.125 153.782, 380 153.106 C 406.295 150.522, 410.916 150.050, 425 148.511 C 432.975 147.640, 443.667 146.652, 448.761 146.316 C 460.585 145.536, 461.551 144.844, 461.323 137.326 C 460.021 94.356, 421.793 63.003, 379.347 70.095 M 492.467 73.371 C 491.722 78.339, 492.232 204.579, 493 205.310 C 493.275 205.571, 501.375 205.946, 511 206.143 L 528.500 206.500 529 163.500 C 529.542 116.894, 529.387 118.175, 535.262 111.847 C 543.252 103.240, 558.521 103.395, 566.702 112.166 C 571.892 117.730, 572 118.786, 572 163.968 L 572 206 589.955 206 L 607.909 206 608.564 202.511 C 610.013 194.784, 608.368 118.855, 606.613 112.500 C 601.337 93.390, 587.388 78.209, 569.320 71.912 C 561.916 69.332, 548.252 68.396, 541 69.972 C 531.462 72.046, 521.001 72.243, 508.330 70.589 C 492.125 68.473, 493.231 68.279, 492.467 73.371 M 640 111.340 C 640 166.287, 641.126 171.453, 656.725 188.042 C 671.078 203.307, 692.538 209.657, 712.339 204.500 C 719.462 202.645, 725.630 202.648, 738.500 204.512 C 744 205.309, 750.116 205.970, 752.090 205.981 L 755.681 206 756.239 140.750 C 756.546 104.862, 756.567 74.037, 756.285 72.250 L 755.773 69 737.936 69 L 720.099 69 719.800 111.830 L 719.500 154.661 716.495 159.580 C 709.534 170.977, 694.448 173.211, 684.122 164.372 C 676.852 158.149, 677 159.249, 677 111.599 L 677 69 658.500 69 L 640 69 640 111.340 M 840.362 70.981 C 823.610 75.373, 805.556 88.601, 797.553 102.346 C 786.011 122.170, 785.216 148.705, 795.552 169.102 C 803.314 184.421, 818.716 197.233, 836.500 203.165 C 847.797 206.933, 867.422 206.585, 879.118 202.407 C 899.236 195.222, 915.941 178.380, 922.156 159.015 C 925.139 149.718, 925.790 132.650, 923.546 122.561 C 915.419 86.033, 876.054 61.624, 840.362 70.981 M 847.324 106.379 C 824.205 113.942, 816.577 143.510, 833.403 160.337 C 848.965 175.898, 875.582 171.901, 885.497 152.513 C 891.604 140.573, 889.016 124.332, 879.457 114.611 C 871.770 106.792, 857.352 103.099, 847.324 106.379 M 381.500 107.222 C 372.909 110.267, 361.985 121.385, 364.808 124.208 C 365.446 124.846, 370.263 124.648, 378.643 123.639 C 385.714 122.789, 396.900 121.585, 403.500 120.965 C 410.100 120.345, 415.879 119.472, 416.343 119.026 C 418.718 116.739, 409.379 109.232, 401.500 107.096 C 396.504 105.741, 385.480 105.810, 381.500 107.222"/></svg>
+</a>
 <nav id="steps" aria-label="Etapas do pedido"></nav>
 <div class="top-tools"><button data-a="gallery" id="photos"><i data-icon="image"></i><span>Ver fotos</span></button><button data-a="my-event" class="my-event"><i data-icon="book"></i><span>Meu evento</span><b id="count">0</b></button></div>
 </div></header>
 <div id="mobile-progress"></div>
+<div id="resume-bar" hidden><div><span>Evento em andamento</span><button type="button" data-a="resume-event">Continuar de onde parei <i data-icon="right"></i></button></div></div>
 <main id="main"></main>
 <footer id="bottom"></footer>
 </div>
@@ -1667,13 +1800,13 @@ function icon(name) {
   const occasions = ['Aniversário','Festa infantil','Casamento','Evento corporativo','Confraternização','Outro'];
   const ages = ['Até 5 anos','6 a 11 anos','12 a 17 anos','Adultos','Mistas'];
   const definitions = {
-    date:{label:'Data do evento',type:'date'}, time:{label:'Horário de início',type:'time'},
+    date:{label:'Data do evento',type:'date'}, time:{label:'Horário de início',inputmode:'numeric',placeholder:'Ex. 14:30'},
     guests:{label:'Quantas pessoas?',inputmode:'numeric',max:5,placeholder:'Uma estimativa já serve'},
     city:{label:'Cidade',auto:'address-level2',max:80,placeholder:'Ex. Curitiba'},
     venue:{label:'Nome do local ou endereço',max:180,placeholder:'Ex. Salão Ipê, Rua das Flores, 80'},
     occasion:{label:'Tipo de evento',options:occasions,optional:true},
     children:{label:'Quantas crianças?',inputmode:'numeric',max:5,optional:true},
-    ageBand:{label:'Faixa etária predominante',options:ages,optional:true},
+    ageBand:{label:'Faixa etária',options:ages,optional:true},
     company:{label:'Empresa ou organização',auto:'organization',max:100,optional:true},
     name:{label:'Seu nome',auto:'name',max:100,placeholder:'Como podemos chamar você?'},
     phone:{label:'Telefone com DDD',type:'tel',auto:'tel',max:22,placeholder:'(41) 99999-9999'},
@@ -1681,7 +1814,7 @@ function icon(name) {
   };
   const stages = [
     {title:'Quando será o evento?',description:'A quantidade de convidados pode ser aproximada.',keys:['date','time','guests']},
-    {title:'Onde será o evento?',description:'O local ajuda a Menuo a planejar a entrega e a montagem.',keys:['city','venue','occasion']},
+    {title:'Onde será o evento?',description:'O local ajuda a Menuo a planejar a entrega e a montagem.',keys:['city','venue']},
     {title:'Quem recebe a proposta?',description:'A equipe da Menuo vai responder pelo telefone informado.',keys:['name','phone','notes']}
   ];
   const sessionKey='menuo:tentativa:v1';
@@ -1692,24 +1825,46 @@ function icon(name) {
     const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));
     return {date:v.year+'-'+v.month+'-'+v.day,time:v.hour+':'+v.minute};
   }
-  const kids=s=>s.items.some(i=>i.serviceId==='infantil') || ['Festa infantil','Aniversário'].includes(s.details?.occasion);
-  const conditional=s=>[...(kids(s)?['children','ageBand']:[]),...(s.details?.occasion==='Evento corporativo'?['company']:[])];
-  const fieldKeys=(s,step)=>step===1?[...stages[1].keys,...conditional(s)]:stages[step].keys;
+  const includesKidsMenu=s=>s.items.some(item=>item.serviceId==='infantil');
+  const occasionFor=s=>includesKidsMenu(s)?'Festa infantil':s.details?.occasion;
+  const conditional=s=>{
+    const occasion=occasionFor(s);
+    if(['Festa infantil','Aniversário'].includes(occasion))return ['children','ageBand'];
+    return occasion==='Evento corporativo'?['company']:[];
+  };
+  const fieldKeys=(s,step)=>step===1?[...stages[1].keys,'occasion',...conditional(s)]:stages[step].keys;
   const dateLabel=iso=>String(iso||'').split('-').reverse().join('/');
-  function field(s,key){
+  function clockTime(input){
+    const text=input.trim();
+    const match=/^(\d{1,2})[:h]?(\d{2})$/i.exec(text);
+    if(!match || Number(match[1])>23 || Number(match[2])>59)return text;
+    return match[1].padStart(2,'0')+':'+match[2];
+  }
+  function field(s,key,grouped=false){
     const f=definitions[key],v=s.details?.[key]??'',err=s.reviewErrors?.[key],id='rv-'+key;
     const attrs='id="'+id+'" name="'+key+'" data-rv-field="'+key+'" autocomplete="'+(f.auto||'off')+'"'+(f.optional?'':' required')+(err?' aria-invalid="true" aria-describedby="err-'+key+'"':'');
-    const label='<label for="'+id+'">'+f.label+(f.optional?' <small>Opcional</small>':'')+'</label>';
+    const label='<label for="'+id+'">'+f.label+(f.optional&&!grouped?' <small>Opcional</small>':'')+'</label>';
     let control;
     if(f.options)control='<select '+attrs+'>'+['',...f.options].map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o||'Selecionar')+'</option>').join('')+'</select>';
     else if(f.multiline)control='<textarea '+attrs+' rows="2" maxlength="'+f.max+'" placeholder="'+f.placeholder+'">'+esc(v)+'</textarea>';
     else control='<input '+attrs+' type="'+(f.type||'text')+'" value="'+esc(v)+'"'+(f.inputmode?' inputmode="'+f.inputmode+'"':'')+(f.max?' maxlength="'+f.max+'"':'')+(f.placeholder?' placeholder="'+esc(f.placeholder)+'"':'')+(key==='date'?' min="'+localNow().date+'"':'')+'>';
     return '<div class="order-field order-'+key+'">'+label+control+(err?'<small id="err-'+key+'" class="rv-error">'+esc(err)+'</small>':'')+'</div>';
   }
+  function occasionFields(s){
+    const keys=conditional(s);
+    if(!keys.includes('children'))return keys.map(k=>field(s,k)).join('');
+    return '<p class="order-group-label" id="order-family-label">Sobre as crianças <small>Opcional</small></p>'+
+      keys.map(k=>field(s,k,true)).join('');
+  }
+  function occasionSection(s){
+    const area='<div id="occasion-fields" role="group" aria-label="Detalhes opcionais da ocasião">'+occasionFields(s)+'</div>';
+    if(includesKidsMenu(s))return area;
+    return '<details class="order-more order-occasion-more"'+(s.details.occasion?' open':'')+'><summary data-track="abrir-ocasiao">Acrescentar detalhes da ocasião</summary>'+field(s,'occasion')+area+'</details>';
+  }
   function detailsScreen(s,h,min){
     active=s;minimum=min;s.details||={};
     const step=s.reviewDetailStep||0,st=stages[step],d=s.details;
-    const childFields=step===1?'<div id="occasion-fields">'+conditional(s).map(key=>field(s,key)).join('')+'</div>':'';
+    const childFields=step===1?occasionSection(s):'';
     const minNote=step===0 && min?'<p id="min-choice" class="rv-note" '+(+d.guests>0 && +d.guests<min?'':'hidden')+'>Um dos serviços parte de '+min+' pessoas. A equipe pode avaliar seu grupo.</p>':'';
     const demo=window.MenuoRuntime.config.mode==='demo';
     const recap=step===2?'<div class="order-recap"><strong>Seu evento</strong><span>'+esc(dateLabel(d.date))+' às '+esc(d.time)+' · '+esc(d.guests)+' pessoas</span><span>'+esc(d.venue)+' · '+esc(d.city)+'</span><button type="button" data-a="rv-check-date">Alterar dados do evento</button></div>':'';
@@ -1717,8 +1872,8 @@ function icon(name) {
     const error=s.orderError?'<p class="order-error" role="alert">'+esc(s.orderError)+'</p>':'';
     const sendText=ongoing?'Enviando…':step===2?(demo?'Simular envio do pedido':'Enviar pedido de orçamento'):'Continuar';
     const entry=key=>key==='notes'?'<details class="order-more" '+(d.notes?'open':'')+'><summary data-track="abrir-observacoes">Acrescentar uma observação</summary>'+field(s,key)+'</details>':field(s,key);
-    return '<section class="order-page"><header><p class="rv-kicker">Dados do evento · '+(step+1)+' de 3</p><h1 tabindex="-1">'+st.title+'</h1><p>'+st.description+'</p></header>'+
-      '<div class="order-scroll"><form id="event-order" novalidate><fieldset '+(ongoing?'disabled':'')+'><div class="order-fields">'+st.keys.map(entry).join('')+'</div>'+childFields+minNote+'</fieldset></form>'+recap+(explain?'<p class="order-explain">'+explain+'</p>':'')+error+'</div>'+
+    return '<section class="order-page"><div class="order-body"><header><p class="rv-kicker">Dados do evento · '+(step+1)+' de 3</p><h1 tabindex="-1">'+st.title+'</h1><p>'+st.description+'</p></header>'+
+      '<div class="order-scroll"><form id="event-order" novalidate><fieldset '+(ongoing?'disabled':'')+'><div class="order-fields">'+st.keys.map(entry).join('')+'</div>'+childFields+minNote+'</fieldset></form>'+recap+(explain?'<p class="order-explain">'+explain+'</p>':'')+error+'</div></div>'+
       '<div class="rv-actions"><button type="button" class="rv-button rv-secondary" data-a="rv-details-back" '+(ongoing?'disabled':'')+'>Voltar</button><button type="submit" form="event-order" class="rv-button rv-primary" data-a="rv-details-next" '+(ongoing?'disabled':'')+'>'+sendText+h.icon('right')+'</button></div></section>';
   }
   function doneScreen(s,h){
@@ -1737,7 +1892,8 @@ function icon(name) {
       if(key==='date'){
         const date=new Date(val+'T12:00:00Z');
         if(!/^\d{4}-\d{2}-\d{2}$/.test(val)||!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==val||val<now.date)errors[key]='Escolha hoje ou uma data futura.';
-      }else if(key==='time'&&(!/^([01]\d|2[0-3]):[0-5]\d$/.test(val)||(d.date===now.date && val<=now.time)))errors[key]='Informe um horário futuro para o início do evento.';
+      }else if(key==='time'&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(val))errors[key]='Informe a hora e os minutos, por exemplo 14:30.';
+      else if(key==='time'&&d.date===now.date && val<=now.time)errors[key]='Informe um horário futuro para o início do evento.';
       else if(key==='guests'&&(!/^\d{1,5}$/.test(val)||Number(val)<1))errors[key]='Informe pelo menos uma pessoa.';
       else if(key==='children'&&(!/^\d{1,5}$/.test(val)||Number(val)>Number(d.guests)))errors[key]='Use um número entre zero e o total de convidados.';
       else if(key==='phone'&&(!/^[+()\s.\d-]+$/.test(val)||!/^(?:55)?[1-9]\d(?:9\d{8}|[2-5]\d{7})$/.test(val.replace(/\D/g,''))))errors[key]='Informe um telefone brasileiro com DDD.';
@@ -1747,7 +1903,9 @@ function icon(name) {
   }
   function readForm(s){
     const form=document.querySelector('#event-order');
-    if(form)for(const el of form.elements){if(el.dataset.rvField)s.details[el.name]=el.value}
+    if(form)for(const el of form.elements){
+      if(el.dataset.rvField)s.details[el.name]=el.name==='time'?clockTime(el.value):el.value;
+    }
   }
   function onError(s,h,step,errors){
     s.reviewDetailStep=step;s.reviewErrors=errors;
@@ -1781,7 +1939,11 @@ function icon(name) {
       if(config.mode==='unavailable')config=await window.MenuoRuntime.refresh();
       if(config.mode==='demo'){s.previewComplete=true;s.orderReference='';h.go('done');return}
       if(!config.orderingEnabled)throw new Error('O envio está temporariamente indisponível. Seu pedido continua nesta tela. Tente novamente.');
-      const d={};for(let i=0;i<stages.length;i++)for(const k of fieldKeys(s,i)){const value=String(s.details[k]??'').trim();if(value)d[k]=['guests','children'].includes(k)?Number(value):value}
+      const d={};
+      for(let i=0;i<stages.length;i++)for(const k of fieldKeys(s,i)){
+        const value=String((k==='occasion'?occasionFor(s):s.details[k])??'').trim();
+        if(value)d[k]=['guests','children'].includes(k)?Number(value):value;
+      }
       d.phone=d.phone.replace(/\D/g,'');
       const payload={details:d,items:s.items};
       const attempt=await getAttempt(payload);
@@ -1822,9 +1984,16 @@ function icon(name) {
     return true;
   }
   document.addEventListener('submit',e=>{if(e.target.id==='event-order')e.preventDefault()});
+  document.addEventListener('focusout',e=>{
+    const input=e.target;
+    if(input.dataset?.rvField!=='time' || active?.screen!=='details')return;
+    input.value=clockTime(input.value);
+    active.details.time=input.value;
+  });
   document.addEventListener('input',e=>{
     const el=e.target,k=el.dataset?.rvField;
     if(!k||!active||active.screen!=='details')return;
+    if(k==='time' && /^\d{4}$/.test(el.value) && el.selectionStart===4 && e.inputType?.startsWith('insert'))el.value=clockTime(el.value);
     active.details[k]=el.value;
     if(active.reviewErrors?.[k]){delete active.reviewErrors[k];el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');document.getElementById('err-'+k)?.remove()}
     if(k==='guests'){const n=document.getElementById('min-choice');if(n)n.hidden=!(+el.value>0 && +el.value<minimum)}
@@ -1832,7 +2001,7 @@ function icon(name) {
   document.addEventListener('change',e=>{
     if(e.target.dataset?.rvField==='occasion' && active?.screen==='details'){
       active.details.occasion=e.target.value;
-      document.getElementById('occasion-fields').innerHTML=conditional(active).map(k=>field(active,k)).join('');
+      document.getElementById('occasion-fields').innerHTML=occasionFields(active);
     }
   });
   function reachableStep(s,requested){
@@ -2049,7 +2218,7 @@ function icon(name) {
   const consentValues = ['aceita','recusada'];
   const stages = {home:'servicos',formats:'formatos',other:'consulta',pick:'cardapio',extras:'complementos',draft:'resumo',event:'meu-evento',details:'dados',done:'conclusao'};
   const fieldIds = new Set(['date','time','guests','city','venue','occasion','name','phone','children','ageBand','company','notes']);
-  const actions = new Set(('service format begin back gallery guide help group catalog-more catalog-start pick-option delegate next-cat extra-plus extra-minus extra-toggle save-item my-event close-draft saved-event rv-item rv-add rv-edit rv-remove rv-keep rv-confirm-remove rv-details rv-return rv-details-back rv-details-next rv-fresh rv-check-date').split(' '));
+  const actions = new Set(('logo-home resume-event service format begin back gallery guide help group catalog-more catalog-start pick-option delegate next-cat extra-plus extra-minus extra-toggle save-item my-event close-draft saved-event rv-item rv-add rv-edit rv-remove rv-keep rv-confirm-remove rv-details rv-return rv-details-back rv-details-next rv-fresh rv-check-date').split(' '));
   const modalActions = new Set(['close','prev','next','pick','group','return-gallery','show-gallery','guide','occasion','choose','privacy']);
   let measurement, consentStrip;
 
@@ -2094,6 +2263,36 @@ function icon(name) {
     const stageId=()=>s.screen==='details'?stepNames[s.reviewDetailStep||0]:stages[s.screen];
     const selectedItem=()=>['event','details','done'].includes(s.screen)?s.items[s.reviewItemIndex||0]:s;
     const entryIsDraft=()=>['formats','other','pick','extras','draft'].includes(s.screen);
+    let paused=null;
+    const scrollAreas=['.format-sheet','.choice-list','.extras-scroll','.rv-content','.order-body','.order-scroll','.draft-rows'];
+    function canResume(){
+      if(!paused)return false;
+      if(Number.isInteger(paused.draft?.editIndex))return s.items.some(item=>identities.get(item)===paused.draft.token);
+      return !!paused.draft?.open || s.items.length>0;
+    }
+    function rememberForHome(){
+      if(s.screen==='home')return;
+      if(!entryIsDraft() && (!s.items.length||!['event','details'].includes(s.screen)))return;
+      const scroll=scrollAreas.map(selector=>document.querySelector(selector)?.scrollTop||0);
+      const openPanels=Array.from(document.querySelectorAll('.order-page details'),panel=>panel.open);
+      paused={path:path(),draft:entryIsDraft()?draftData():null,selected:identities.get(s.items[s.reviewItemIndex]),scroll,openPanels};
+    }
+    function resume(){
+      if(!canResume())return;
+      const point=paused;paused=null;
+      if(point.draft)restoreDraft(point.draft);
+      const index=s.items.findIndex(item=>identities.get(item)===point.selected);
+      if(index>=0)s.reviewItemIndex=index;
+      loadPath('#'+point.path,true,true);
+      focusTitle();
+      if(path()===point.path)document.querySelectorAll('.order-page details').forEach((panel,i)=>{
+        if(typeof point.openPanels?.[i]==='boolean')panel.open=point.openPanels[i];
+      });
+      scrollAreas.forEach((selector,i)=>{
+        const area=document.querySelector(selector);
+        if(area && Number.isFinite(point.scroll?.[i]))area.scrollTop=point.scroll[i];
+      });
+    }
 
     function updateIdentity() {
       if(s.openDraft){
@@ -2141,7 +2340,7 @@ function icon(name) {
     }
     function save() {
       // Apenas itens do catálogo público. Campos pessoais, notas e dados de contato ficam na memória.
-      writeStorage('sessionStorage',draftKey,{items:s.items.map(item=>({...cleanItem(item),token:identities.get(item)})),draft:draftData(),
+      writeStorage('sessionStorage',draftKey,{items:s.items.map(item=>({...cleanItem(item),token:identities.get(item)})),draft:draftData(),paused,
         selected:s.reviewItemIndex,reference:refPattern.test(s.orderReference||'')?s.orderReference:null,demoDone:!!s.previewComplete});
     }
     function restoreDraft(saved) {
@@ -2175,7 +2374,7 @@ function icon(name) {
       if(s.screen==='done')value='/meu-evento/'+(s.orderReference?'enviado':'simulacao');
       return value+(window.Overlays?.route()||'');
     }
-    function loadPath(raw,initial=false) {
+    function loadPath(raw,initial=false,push=false) {
       restoring=true;
       try {
         window.Overlays?.close(false);
@@ -2226,11 +2425,12 @@ function icon(name) {
         if(tail[0]==='fotos'&&service(tail[1]))window.Overlays.open('gallery',{serviceId:tail[1],home:s.screen==='home'},helpers);
         if(tail[0]==='ajuda'||tail[0]==='guia')window.Overlays.open(tail[0]==='ajuda'?'help':'guide',{serviceId:s.serviceId,home:s.screen==='home',occasionId:tail[1]},helpers);
       } finally {restoring=false;}
-      changed(true);
+      changed(!push);
       if(!initial && !document.querySelector('dialog[open]'))focusTitle();
     }
     function changed(replace=false) {
       if(restoring)return;
+      if(s.screen==='done')paused=null;
       updateIdentity();
       const next=path();
       if(next!==currentPath || location.hash!=='#'+next) {
@@ -2315,7 +2515,8 @@ function icon(name) {
       const target=e.target.closest('button,a,[data-rv-field],[data-track]');
       if(!target||target.closest('.measurement-notice'))return;
       const action=target.dataset.a, modal=target.dataset.ol, field=target.dataset.rvField;
-      const id=actions.has(action)?action:modalActions.has(modal)?'modal_'+modal:fieldIds.has(field)?'field_'+field:target.dataset.track==='abrir-observacoes'?'open_notes':target.matches('a')?'link':target.matches('button')?'button':'field';
+      const disclosure={'abrir-observacoes':'open_notes','abrir-ocasiao':'open_occasion'}[target.dataset.track];
+      const id=actions.has(action)?action:modalActions.has(modal)?'modal_'+modal:fieldIds.has(field)?'field_'+field:disclosure|| (target.matches('a')?'link':target.matches('button')?'button':'field');
       const params={control_id:id};
       const val=target.dataset.v??target.dataset.value;
       const m=menuForService(s.serviceId);
@@ -2354,6 +2555,7 @@ function icon(name) {
         s.reviewItemIndex=Math.max(0,Math.min(Number(saved.selected)||0,s.items.length-1));
         if(saved.reference && refPattern.test(saved.reference))s.orderReference=saved.reference;
         s.previewComplete=saved.demoDone===true;
+        if(typeof saved.paused?.path==='string' && /^\/(servicos|meu-evento)(\/[a-z0-9-]+)*$/.test(saved.paused.path))paused=saved.paused;
         restoreDraft(saved.draft);
       }
       loadPath(location.hash,true);
@@ -2390,7 +2592,7 @@ function icon(name) {
       },true);
       Promise.resolve(window.MenuoRuntime?.ready).then(setupMeasurement);
     }
-    return {start,changed};
+    return {start,changed,rememberForHome,canResume,resume};
   }
   window.MenuoNavigation={connect,preferences,measurementConfigured:()=>!!measurement};
 })();
@@ -2439,6 +2641,7 @@ function stage(){
 }
 function chrome(){
  const n=stage();
+ document.getElementById('resume-bar').hidden=state.screen!=='home'||!navigation?.canResume();
  document.getElementById('steps').innerHTML=topSteps.map((s,i)=>(i?'<span class="step-line"></span>':'')+'<span class="milestone '+(i===n?'current':i<n?'complete':'')+'" '+(i===n?'aria-current="step"':'')+'><b>'+(i<n?icon('check'):i+1)+'</b>'+s+'</span>').join('');
  document.getElementById('mobile-progress').innerHTML='<span>Etapa '+(n+1)+' de 4 <b>· '+topSteps[n]+'</b></span><span class="mob-track" aria-hidden="true">'+topSteps.map((_,i)=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
  const drafting=['formats','pick','extras','draft','other'].includes(state.screen);
@@ -2515,7 +2718,7 @@ function formatPrice(f){
  const unit=formatUnit(f,state.serviceId);
  return money(f.price)+(unit?' <small>'+esc(unit.replace(/^por /,'/ '))+'</small>':'');
 }
-function formatDetails(f, animate=false){
+function formatCopy(f, animate=false){
  const required=menu().categories.filter(c=>f.counts[c.id]>0);
  const total=required.reduce((sum,c)=>sum+f.counts[c.id],0);
  const selected=required.map(c=>'<li>'+icon(c.icon)+'<span>'+esc(c.name)+'</span><b>×'+f.counts[c.id]+'</b></li>');
@@ -2527,10 +2730,33 @@ function formatDetails(f, animate=false){
  if(optional.length)sections.push('<p class="format-included">Preferências opcionais · '+esc(optional.join(', '))+'</p>');
  const included=f.alwaysIncluded?.length?'<p class="format-included">Inclui também '+esc(f.alwaysIncluded.join(', ').toLowerCase())+'.</p>':'';
  const note=f.note?'<p class="format-included">'+esc(f.note)+'</p>':'';
- return '<div class="format-sheet-inner'+(animate?' format-changed':'')+'"><img class="format-engraving"'+(assets.formats[f.id]?'':' data-fallback')+' alt="" src="'+engraving(f)+'"><div class="format-copy">'+
+ return '<div class="format-copy'+(animate?' format-changed':'')+'">'+
   '<header class="format-heading"><h2>'+esc(f.name)+'</h2><p>'+formatPrice(f)+'</p></header>'+
   '<section class="format-composition">'+sections.join('')+included+note+'</section>'+
-  metrics(f)+'</div></div>';
+  metrics(f)+'</div>';
+}
+function formatDetails(f){
+ return '<div class="format-sheet-inner"><div class="format-art-stage" data-requested="'+esc(f.id)+'" aria-hidden="true">'+
+  '<img class="engraving-layer format-engraving is-shown" data-format="'+esc(f.id)+'"'+(assets.formats[f.id]?'':' data-fallback')+' alt="" src="'+engraving(f)+'"></div>'+formatCopy(f)+'</div>';
+}
+async function showFormatArt(stage,f){
+ stage.dataset.requested=f.id;
+ let image=[...stage.children].find(layer=>layer.dataset.format===f.id);
+ if(!image){
+   image=new Image();
+   image.alt='';image.className='engraving-layer';image.dataset.format=f.id;
+   if(!assets.formats[f.id])image.dataset.fallback='';
+   image.src=engraving(f);
+   stage.append(image);
+ }
+ for(const layer of stage.children)layer.classList.toggle('format-engraving',layer===image);
+ try{await image.decode()}catch{
+   if(!image.naturalWidth)return;
+ }
+ if(!stage.isConnected || stage.dataset.requested!==f.id)return;
+ // Establish the incoming layer's starting opacity even on a warm cache.
+ getComputedStyle(image).opacity;
+ for(const layer of stage.children)layer.classList.toggle('is-shown',layer===image);
 }
 function formatPage(){
  const f=format();
@@ -2538,7 +2764,7 @@ function formatPage(){
  const choices=formats.map(o=>action('format','format-choice','<span class="radio">'+icon('check')+'</span><span class="f-name"><span class="big-copy">'+esc(o.name)+'</span><span class="small-copy">'+esc(o.shortName||o.name)+'</span>'+(o.description?'<small>'+esc(o.description)+'</small>':'')+'</span><span class="f-price">'+formatPrice(o)+'</span>',o.id,'aria-pressed="'+(o.id===f.id)+'"')).join('');
  const caption=formats.every(o=>formatUnit(o,state.serviceId)==='por pessoa')?'valores por pessoa.':formats.length+' formatos.';
  requestAnimationFrame(observeFormatSheet);
- return '<div class="flow format-page'+(formats.length>4?' many-formats':'')+'">'+title('Escolha o formato',service().name+' · '+caption)+
+ return '<div class="flow format-page'+(formats.length>4?' many-formats':'')+'" data-service="'+esc(state.serviceId)+'">'+title('Escolha o formato',service().name+' · '+caption)+
   '<div class="format-list" role="group" aria-label="Formatos">'+choices+'</div>'+
   '<aside class="format-sheet" tabindex="0" aria-label="Detalhes do formato selecionado">'+formatDetails(f)+'</aside>'+
   '<p class="small-note"><span>Equipe, materiais e logística na proposta final.</span><span class="sheet-scroll-hint" hidden>Role o quadro ↓</span></p></div>';
@@ -2668,9 +2894,14 @@ function render(){
  extraListSizer.disconnect();
  if(['formats','pick','extras','other','draft'].includes(state.screen))document.body.dataset.serviceTheme=state.serviceId;
  else delete document.body.dataset.serviceTheme;
+ const browserColor=state.screen==='home'?'#000000':getComputedStyle(document.body).getPropertyValue('--service-panel').trim() || '#24211d';
+ document.querySelector('meta[name="theme-color"]').content=browserColor;
  const active=document.activeElement, activeAction=active?.dataset?.a, activeVal=active?.dataset?.v;
  chrome();
- main.innerHTML=screens[state.screen]?screens[state.screen]():window.ReviewUI.render(state,helpers);
+ const mountedFormat=main.querySelector('.format-page');
+ if(state.screen==='formats' && mountedFormat?.dataset.service===state.serviceId){
+   if(mountedFormat.querySelector('.format-art-stage').dataset.requested!==state.formatId)updateFormatPanel();
+ }else main.innerHTML=screens[state.screen]?screens[state.screen]():window.ReviewUI.render(state,helpers);
  footer();document.body.dataset.screen=state.screen;
  if(state.screen==='extras'){
   const list=main.querySelector('.extras-scroll');
@@ -2720,15 +2951,26 @@ function changeFormat(id){
  if(id===state.formatId)return;
  state.formatDrafts[state.formatId]=copy({choices:state.choices,delegated:state.delegated,extras:state.extras});
  state.formatId=id;Object.assign(state,copy(state.formatDrafts[id]||{choices:{},delegated:{},extras:{}}));state.categoryIndex=0;
- for(const button of main.querySelectorAll('.format-choice')){
-  button.setAttribute('aria-pressed',String(button.dataset.v===id));
- }
- const sheet=main.querySelector('.format-sheet');
- sheet.innerHTML=formatDetails(format(),true);
- sheet.scrollTop=0;
- observeFormatSheet();
+ updateFormatPanel();
  footer();
  navigation?.changed();
+}
+function updateFormatPanel(){
+ for(const button of main.querySelectorAll('.format-choice')){
+  button.setAttribute('aria-pressed',String(button.dataset.v===state.formatId));
+ }
+ const sheet=main.querySelector('.format-sheet');
+ const stage=sheet.querySelector('.format-art-stage'),previousTop=stage.getBoundingClientRect().top;
+ const animatePosition=!sheet.scrollTop && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stage.getAnimations().forEach(animation=>animation.cancel());
+ sheet.querySelector('.format-copy').outerHTML=formatCopy(format(),true);
+ sheet.scrollTop=0;
+ if(animatePosition){
+   const offset=previousTop-stage.getBoundingClientRect().top;
+   if(Math.abs(offset)>1)stage.animate([{transform:'translateY('+offset+'px)'},{transform:'none'}],{duration:270,easing:'cubic-bezier(.2,.75,.3,1)'});
+ }
+ void showFormatArt(stage,format());
+ updateSheetHint();
 }
 function galleryId(){return ['event','details','done'].includes(state.screen)?state.items[state.reviewItemIndex||0]?.serviceId||'coffee':state.screen==='home'?data.services.find(s=>s.group===state.group)?.id||'coffee':state.serviceId}
 function openGallery(id=galleryId()){window.Overlays.open('gallery',{serviceId:id,home:state.screen==='home'||(state.screen==='event'&&!state.items.length)},helpers)}
@@ -2770,8 +3012,17 @@ function saveItem(){
 }
 const helpers={icon,money,escape:esc,render,go,editItem,openGallery,startAnother,selectService,header:title,btn:cta};
 document.addEventListener('click',e=>{
- const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;
+ const b=e.target.closest('button[data-a],a[data-a="logo-home"]');if(!b||b.disabled)return;
  const a=b.dataset.a,v=b.dataset.v;
+ if(a==='logo-home'){
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   navigation?.rememberForHome();
+   state.group='Todos';catalogReturn=null;catalogPositions.set('Todos',0);
+   go('home');window.scrollTo({top:0,behavior:'instant'});
+   return;
+ }
+ if(a==='resume-event'){navigation?.resume();return}
  if(window.ReviewUI.act(a,v,state,helpers))return;
  switch(a){
  case 'gallery':openGallery();break;
