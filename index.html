@@ -760,9 +760,10 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;line-heigh
 }
 
 /* A montagem de cada serviço usa as mesmas tintas da capa no catálogo. */
-body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom .actions),
+body[data-service-theme],
 .rv-page[data-service-theme]:not([data-service-theme="coffee"]) {
   --green: var(--service-panel);
+  --ink: var(--service-panel);
   --muted: var(--service-ink);
   --line: color-mix(in srgb, var(--service-ink) 30%, var(--paper));
 }
@@ -790,29 +791,23 @@ body[data-service-theme]:not([data-service-theme="coffee"]) .flow :is(.fact-rule
 body[data-service-theme]:not([data-service-theme="coffee"]) .flow .active-notice {
   background: var(--service-paper);
 }
-body[data-service-theme]:not([data-service-theme="coffee"]) #bottom .cta:hover:not(:disabled):not([aria-disabled=true]) {
-  background: color-mix(in srgb, var(--service-panel) 88%, black);
-}
-body[data-service-theme]:not([data-service-theme="coffee"]) :is(.flow, #bottom) button:focus-visible {
-  outline-color: var(--service-panel);
-}
-
-#overlay[data-service-theme]:not([data-service-theme="coffee"]):has(.ol-gallery) {
+#overlay[data-service-theme]:has(.ol-gallery) {
   --ol-paper: color-mix(in srgb, var(--service-paper) 62%, #fffcf5);
+  --ol-ink: var(--service-panel);
   --ol-accent: var(--service-ink);
   --ol-muted: var(--service-ink);
   --ol-line: color-mix(in srgb, var(--service-ink) 37%, var(--service-paper));
 }
-#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-frame {
+#overlay[data-service-theme] .ol-gallery .ol-frame {
   background: color-mix(in srgb, var(--service-panel) 80%, black);
 }
-#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery :is(.ol-title, .ol-btn) {
+#overlay[data-service-theme] .ol-gallery :is(.ol-title, .ol-btn) {
   color: var(--service-panel);
 }
-#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-btn:hover {
+#overlay[data-service-theme] .ol-gallery .ol-btn:hover {
   background: var(--service-paper);
 }
-#overlay[data-service-theme]:not([data-service-theme="coffee"]) .ol-gallery .ol-btn:focus-visible {
+#overlay[data-service-theme] .ol-gallery .ol-btn:focus-visible {
   outline-color: var(--service-panel);
 }
 
@@ -867,6 +862,49 @@ body:not([data-service-theme]) { --green: var(--brand-black); --ink: var(--brand
 .top .milestone.current b { border-color: var(--chrome-ink); }
 #mobile-progress .mob-track i { background: var(--chrome-paper); }
 #mobile-progress .mob-track .on { background: var(--chrome-accent); }
+/* Os estados de interface acompanham o serviço, inclusive antes da primeira escolha. */
+body[data-service-theme] {
+  --service-control-line: color-mix(in srgb, var(--service-ink) 68%, var(--service-paper));
+  --service-control-hover: color-mix(in srgb, var(--service-ink) 12%, var(--service-paper));
+  --service-control-dark: color-mix(in srgb, var(--service-panel) 85%, black);
+  accent-color: var(--service-panel);
+}
+body[data-service-theme] ::selection { color: white; background: var(--service-panel); }
+body[data-service-theme] .top-tools #photos {
+  --header-fill: var(--service-paper);
+  --header-hover: var(--service-control-hover);
+}
+body[data-service-theme] .top-tools .my-event {
+  --header-fill: color-mix(in srgb, var(--service-paper) 54%, var(--surface));
+  --header-hover: var(--service-paper);
+}
+body[data-service-theme] .top .milestone:not(.current):not(.complete) b { color: var(--service-ink); }
+body[data-service-theme] :is(.choice, .format-choice, .extra, .quantity button) { color: var(--service-panel); }
+body[data-service-theme] :is(.tick, .radio, .quiet, .pill, .extra .binary, .quantity button) { border-color: var(--service-control-line); }
+body[data-service-theme] [aria-pressed=true] > :is(.tick,.radio),
+body[data-service-theme] .extra .binary[aria-pressed=true] {
+  background: var(--service-panel); border-color: var(--service-panel); color: white;
+}
+body[data-service-theme] :is(.choice,.format-choice,.extra):hover { border-color: var(--service-ink); }
+body[data-service-theme] :is(.quiet,.pill,.pager button,.quantity button,.extra .binary):not(:disabled):not([aria-pressed=true]):hover {
+  background: var(--service-control-hover); color: var(--service-panel);
+}
+body[data-service-theme] #bottom .cta { background: var(--service-panel); color: #fffdf4; }
+body[data-service-theme] #bottom .cta:hover:not(:disabled):not([aria-disabled=true]) { background: var(--service-control-dark); }
+body[data-service-theme] #bottom .cta:is(:disabled,[aria-disabled=true]) {
+  background: var(--service-paper); color: var(--service-ink);
+}
+body[data-service-theme] .cat-progress i { background: var(--service-paper); }
+body[data-service-theme] .cat-progress i.filled { background: var(--service-ink); }
+body[data-service-theme] .cat-progress i.here { background: var(--service-panel); }
+body[data-service-theme] :is(.format-sheet,.ticket) { scrollbar-color: var(--service-paper) transparent; }
+body[data-service-theme] :is(.choice-list,.draft-rows,.extras-scroll,.format-list) { scrollbar-color: var(--service-control-line) transparent; }
+body[data-service-theme] .ticket hr,
+body[data-service-theme] .mobile-format-detail .metrics { border-color: color-mix(in srgb,var(--service-paper) 42%,var(--service-panel)); }
+body[data-service-theme] :is(.brand[href], button, [tabindex]):focus-visible { outline-color: var(--service-panel); }
+body[data-service-theme] .measurement-notice { color: var(--service-panel); background: var(--service-paper); }
+body[data-service-theme] .measurement-notice button { color: var(--service-panel); border-color: var(--service-control-line); }
+body[data-service-theme] .measurement-notice button:hover { background: var(--service-control-hover); }
 /* O fundo bege emoldura o banner preto; o dourado identifica o filtro ativo. */
 body[data-screen="home"] {
   --line: #d9d0bf;
@@ -924,7 +962,7 @@ body .measurement-notice button { border-color: var(--brand-rule); }
 }
 
 .brand { width: 122px; }
-.brand[href] { min-height: 44px; text-decoration: none; }
+.brand[href] { min-height: 44px; justify-content: center; text-decoration: none; }
 .brand[href]:focus-visible { outline: 2px solid #916a30; outline-offset: 3px; border-radius: 3px; }
 #resume-bar { color: #342d24; background: #f1e8d6; border-bottom: 1px solid #d8c8ac; }
 #resume-bar[hidden] { display: none; }
@@ -1286,6 +1324,36 @@ body .measurement-notice button { border-color: var(--brand-rule); }
 .service-illus img, .pick-cover img, .hero-art, .ticket-art {
   opacity: .94;
 }
+.pick-cover .category-art {
+  display: block;
+  flex: none;
+  width: clamp(86px, 12vw, 146px);
+  max-width: 29%;
+  aspect-ratio: 160 / 112;
+  color: var(--service-ink, var(--green));
+  opacity: .82;
+}
+.category-art svg, .category-glyph svg { width: 100%; height: 100%; display: block; }
+.format-composition .category-glyph, .ticket-list .category-glyph {
+  width: 23px;
+  height: 17px;
+  flex: none;
+  display: inline-block;
+  align-self: center;
+  color: var(--service-paper, #e4ce9d);
+}
+.category-glyph .engraving-detail { display: none; }
+.category-glyph mask > g { stroke-width: 4.5; }
+.category-glyph path[stroke-width] { stroke-width: 2.8; }
+.ticket-list strong { display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
+.ticket-list strong .ico { width: 12px; height: 12px; }
+@media (max-width: 760px) {
+  .pick-cover .category-art { width: clamp(76px, 23vw, 110px); }
+  .format-composition .category-glyph { width: 18px; height: 14px; }
+}
+@media (max-height: 500px) {
+  .pick-cover .category-art { width: 63px; }
+}
 body[data-service-theme]:not([data-service-theme="coffee"]) .format-choice[aria-pressed="true"],
 body[data-service-theme]:not([data-service-theme="coffee"]) .choice[aria-pressed="true"],
 body[data-service-theme]:not([data-service-theme="coffee"]) :is(.cat-count,.pick-cover) {
@@ -1578,6 +1646,305 @@ function icon(name) {
  const alias={arrow:'right','arrow-right':'right','arrow-left':'left','chevron-left':'back','chevron-right':'chevron',x:'close',camera:'image',photos:'image',users:'people',checkmark:'check',help:'info','help-circle':'info',sparkles:'spark',calendar:'book',menu:'book',printer:'book'};
  return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+(paths[name]||paths[alias[name]]||paths.book)+'</svg>';
 }
+
+(() => {
+  'use strict';
+
+  // A matriz de impressão usa branco como tinta e preto como recorte. Assim, as
+  // sobreposições das louças e dos alimentos revelam o papel real de cada card.
+  const shape = d => '<path d="'+d+'"/>';
+  const line = (d,w=1.35) => '<path d="'+d+'" fill="none" stroke-width="'+w+'"/>';
+  const fine = d => '<path class="engraving-detail" d="'+d+'" fill="none" stroke-width=".84"/>';
+  const solid = d => '<path d="'+d+'" fill="white" stroke="none"/>';
+  const oval = (x,y,rx,ry) => '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'"/>';
+  const spot = (x,y,r=1) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="white" stroke="none"/>';
+  const transform = (drawing,x=0,y=0,scale=1,angle=0) => '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')">'+drawing+'</g>';
+  const repeat = (n,draw) => Array.from({length:n},(_,i)=>draw(i)).join('');
+  const details = body => '<g class="engraving-detail">'+body+'</g>';
+  const marks = (n,draw) => fine(Array.from({length:n},(_,i)=>draw(i)).join(' '));
+
+  const leaf =
+    shape('M0 0C3-10 13-15 23-14C20-6 13 1 0 0Z')+
+    line('M1 0Q12-6 21-13',1)+fine('M7-3L9-8M11-5L15-5M15-9L16-12');
+  const sprig =
+    line('M0 0Q21-3 38-17',1.4)+transform(leaf,5,-2,.55,-19)+
+    transform(leaf,13,-5,.57,40)+transform(leaf,20,-8,.51,-20)+transform(leaf,28,-12,.5,7);
+  const plate =
+    shape('M12 76C15 62 50 54 87 56C120 56 146 65 148 75C150 84 131 91 108 95C69 102 28 96 17 87Q13 83 12 76Z')+
+    oval(80,75,67,19)+line('M23 74C30 63 61 59 92 60M28 82C48 92 97 93 126 82',1.1)+
+    fine('M20 83C41 97 112 99 139 81M41 88C63 94 96 93 110 90')+
+    marks(13,i=>'M'+(37+i*6)+' '+(91+Math.sin(i/4)*3).toFixed(1)+'l-2 1.7');
+  const berry =
+    shape('M0-9Q5-12 10-7C15 0 10 11 3 13C-3 13-10 3-10-2Q-10-8-4-9Z')+
+    line('M-6-9L-2-7L0-12L3-8L8-9',1.1)+
+    details(spot(-3,-3)+spot(4,-2)+spot(0,3)+spot(7,3,.8)+spot(2,8,.8));
+  const citrus =
+    oval(0,0,15,15)+oval(0,0,12,12)+
+    line('M0-11L1-2L9-8M11-2L3 0L10 5M6 10L1 3L-1 11M-6 9L-2 2L-10 4M-11-2L-3-1L-8-8M-4-10L0-3',1)+
+    details(spot(1,-8,.6)+spot(8,2,.6)+spot(-4,7,.6)+spot(-7,-4,.6));
+  const bowl =
+    shape('M26 54L134 54C131 70 115 88 91 93L89 96C86 100 65 100 61 95L60 91C42 85 29 69 26 54Z')+
+    line('M31 59C44 75 56 85 69 88M60 92Q76 98 92 92M118 74Q108 86 95 89',1.2)+
+    marks(11,i=>'M'+(33+i*2.6)+' '+(64+i*1.65)+'q4 8 10 12')+
+    line('M26 54C24 42 51 35 82 36C111 36 138 43 134 54C130 65 44 73 26 54Z',1.6);
+  const rim = line('M25 53C35 67 117 71 134 53',2.6)+fine('M32 58Q76 72 125 59');
+  const art={};
+
+  art.hot =
+    transform(plate,0,9,1)+
+    shape('M108 47Q125 38 132 45C144 59 128 76 109 74L105 70C123 68 133 56 128 50Q124 46 112 53Z')+
+    fine('M111 71Q130 67 134 53M118 46Q130 40 134 49')+
+    shape('M37 43C37 62 45 83 64 88L69 91Q84 95 94 89L96 85C106 77 113 58 114 44Z')+
+    line('M44 57C47 74 54 81 65 85M64 87Q80 93 95 86M47 59Q73 70 107 56',1.3)+
+    marks(10,i=>'M'+(43+i*2.5)+' '+(64+i%3*1.2)+'q2 10 9 17')+
+    fine('M94 83Q102 78 109 60M98 77L106 61M55 64Q73 70 88 65')+
+    oval(75.5,44.5,38,10.5)+oval(75.5,45.4,33.7,7.7)+
+    fine('M45 46Q54 39 75 39M83 50Q98 49 105 45')+
+    line('M62 32C68 24 55 22 61 12M76 31C86 19 72 17 78 5M89 32C96 25 87 21 92 15',1.6)+
+    fine('M73 29C76 25 76 23 74 20');
+
+  art.cold =
+    transform(citrus,100,29,1.03,14)+
+    shape('M51 26Q76 20 107 26L100 92Q77 102 59 94Z')+
+    oval(79,26,28,5.1)+line('M55 45Q77 52 104 45M58 89Q78 96 100 88',1.5)+
+    shape('M59 42L69 34L82 38L73 47Z')+shape('M83 37L90 31L100 37L94 44Z')+
+    line('M62 51L68 86M70 52L74 87M82 53L82 90M94 50L91 88M100 48L96 83',1.1)+
+    marks(13,i=>'M'+(61+(i%4)*2.2)+' '+(54+Math.floor(i/4)*8+(i%3))+'l1 4')+
+    transform(citrus,107,31,.83,12)+transform(leaf,98,21,.7,-38);
+
+  const croissant =
+    shape('M14 66C13 57 18 39 29 34C44 20 65 21 82 27C97 25 113 32 121 42C132 52 138 68 136 77C131 83 119 76 112 68C99 63 88 64 77 67C62 73 50 69 42 63Q28 66 18 75Q13 77 14 66Z')+
+    shape('M21 61Q25 45 40 37Q44 46 43 63Q30 61 20 68Z')+
+    shape('M35 36Q49 22 59 25Q54 47 65 69Q48 70 40 63Q45 53 35 36Z')+
+    shape('M58 25Q74 20 87 29C82 37 76 50 83 64L66 69Q53 57 58 25Z')+
+    shape('M86 29Q103 28 113 40C103 46 99 54 99 63L83 65Q75 48 86 29Z')+
+    line('M113 40Q122 48 124 56Q115 60 113 68M128 60Q130 68 133 74',1.5)+
+    fine('M19 58L27 43M24 56L32 42M31 58L36 43M47 37L45 49M50 35L48 53M52 40L51 60M62 30Q59 50 68 64M65 29Q62 43 66 52M69 30L66 39M89 33Q82 44 84 53M93 33L87 45M104 37L101 40M109 45L104 52M118 50L115 54M119 68L127 74');
+  art.pastry=transform(croissant,0,-1,1.02,-5);
+
+  const sandwich =
+    shape('M19 64Q36 52 116 39Q128 42 138 50L138 63L52 90Q25 88 20 79Z')+
+    line('M24 74L50 81L136 55M29 81L51 86L132 63',1.1)+
+    shape('M18 62L27 58Q32 61 37 55L48 56L58 52L67 55Q75 47 85 49L98 45L110 47L121 43L132 49L128 56Q122 53 117 59L106 58L98 64L87 63L78 68L63 68L55 76Q44 72 38 75Q29 68 21 70Z')+
+    shape('M16 59Q20 46 43 38L95 26C114 23 129 26 137 40L138 48L54 70Z')+
+    line('M20 58Q35 64 54 65L133 45M29 48Q50 38 70 35',1.1)+
+    fine('M35 51L40 45M40 53L47 44M51 51L57 42M63 49L71 40M78 46L86 35M94 42L100 34M109 40L116 32M45 78L49 79M63 77L69 75M83 70L91 68M110 60L117 58');
+  art.sandwich=transform(sandwich,0,0,1);
+  const sweetCup =
+    shape('M-19-2L-13 14Q0 21 13 14L19-2Z')+
+    line('M-15 1L-10 12M-9 1L-6 14M-2 1L0 15M7 1L5 14M14 0L11 12',1.1)+
+    shape('M-17-3C-17-12-10-19 0-20C11-21 18-14 18-4Q12 6 0 7Q-12 6-17-3Z')+
+    details(repeat(15,i=>{const x=[-10,-4,3,8,-12,-6,1,10,4,-2,-9,13,-15,6,0][i],y=[-9,-15,-13,-11,-2,-6,-4,-5,0,2,0,-8,-6,-16,-10][i];return line('M'+x+' '+y+'l2 -1',1.1)}));
+  art.sweets=transform(sweetCup,62,49,1.03,-13)+transform(sweetCup,103,55,1.05,9)+transform(sweetCup,77,78,1.15,-5);
+
+  const spread =
+    shape('M31 53L37 78C45 90 93 94 111 80L117 54Z')+
+    line('M37 75Q72 96 111 75',1.25)+
+    marks(13,i=>'M'+(37+i*5.8)+' '+(61+4*Math.sin(i/4)).toFixed(1)+'l2 15')+
+    oval(74,53,44,14)+
+    shape('M36 53Q39 44 49 45Q51 37 62 40Q71 34 81 40Q91 36 98 44Q107 43 111 51Q95 65 66 64Q47 63 36 53Z')+
+    fine('M45 53Q50 46 56 48M53 57Q59 52 67 53M72 46Q76 42 84 45M86 53Q94 48 101 50M69 58Q77 54 81 57')+
+    transform(leaf,63,45,.67,-27);
+  art.spread=transform(spread,0,5,1)+
+    shape('M87 54Q95 43 109 35L131 17Q136 14 140 18Q143 22 138 26L113 41L95 55Q89 59 87 54Z')+
+    line('M112 38L135 20',1.1);
+
+  const cheese =
+    shape('M0 0L29-15L58-5L54 18L8 24L0 17Z')+
+    line('M0 0L10 7L58-5M10 7L8 24',1.3)+
+    oval(20,11,2.5,2)+oval(39,5,2,2)+oval(44,13,3,2)+fine('M16 21L27 18M30 15L34 14M9 1L25-7');
+  const salami =
+    oval(0,0,15,8)+oval(0,0,12.8,6.2)+
+    details(spot(-5,0,1.3)+spot(2,-2,1)+spot(7,1,1.1)+spot(-1,3,.9)+spot(-7,-2,.7));
+  art.charcuterie=plate+transform(cheese,31,53,1.02,-6)+
+    repeat(5,i=>transform(salami,102+i*3.3,47+i*4.9,1.04,-19+i*2))+
+    transform(sprig,68,78,.85,5);
+
+  const tart =
+    shape('M18 55L67 32L128 48L121 70L67 91L23 77Z')+
+    line('M18 55L66 70L128 48M22 63L65 77L125 55M67 70L67 88',1.5)+
+    shape('M18 55Q18 50 23 51Q24 46 29 47Q32 41 37 43L64 31Q67 28 71 32Q77 30 82 34L122 44Q130 44 128 48L67 69Z')+
+    fine('M29 52Q38 46 48 47M47 51Q51 45 59 47M60 58Q66 55 73 56M85 49Q89 44 95 46M99 50L103 48')+
+    line('M32 58Q37 57 40 59M57 38Q62 35 66 36M76 41Q79 38 85 40',1)+
+    marks(13,i=>'M'+(26+i*3)+' '+(63+i*.95)+'l2 8')+
+    marks(14,i=>'M'+(70+i*3.5)+' '+(76-i*1.2)+'l-2 6');
+  art.tart=tart+transform(sprig,74,49,.64,-5);
+
+  const jam =
+    shape('M51 38L54 32L95 32L99 39Q109 43 109 52L106 88Q104 96 77 98Q52 98 48 91L46 52Q46 43 51 38Z')+
+    line('M49 55Q76 64 107 53M51 84Q76 92 105 83M56 59L58 83M99 59L98 82',1.4)+
+    shape('M53 39Q49 42 44 38L46 31L41 31Q45 26 54 22Q73 16 98 22L111 31L106 34L108 40Q104 42 99 38Q94 44 90 39Q81 45 76 41Q68 45 63 40Q57 44 53 39Z')+
+    oval(77,25,27,7)+line('M51 34Q78 41 103 33M51 36Q78 43 104 35',1)+
+    fine('M50 28L56 29M54 30L60 31M62 30L67 31M84 22L94 25M91 23L99 26M50 49L52 44M103 50L104 45M57 88L62 90M66 90L75 92M96 88L100 87')+
+    transform(berry,78,71,.78,-12);
+  art.jam=jam+transform(berry,117,89,.65,13)+transform(leaf,116,84,.55,-8);
+
+  art.sides=bowl+
+    shape('M28 54Q33 45 40 44Q44 37 51 38Q57 30 64 33Q74 24 84 31Q95 28 102 36Q113 36 117 43Q127 42 132 53C122 66 44 68 28 54Z')+
+    marks(29,i=>{const x=42+(i%8)*10+((i>>3)%2)*4,y=48+(i>>3)*3-Math.sin(i%8/7*Math.PI)*13;return 'M'+x+' '+y.toFixed(1)+'q4 -2 5 1';})+
+    transform(sprig,72,43,.71,-19)+rim;
+
+  art.muffin=
+    shape('M39 55L51 89Q75 103 104 90L119 55Z')+
+    line('M44 61L54 85M54 66L61 90M65 66L68 94M78 68L79 95M91 67L87 94M103 65L96 91M113 60L104 87',1.45)+
+    shape('M33 54Q29 44 40 39Q41 27 57 27Q65 15 80 20Q91 14 102 25Q116 25 119 37Q130 41 125 52Q126 59 115 59Q108 68 99 64Q87 72 76 67Q65 72 55 65Q44 66 43 60Q35 62 33 54Z')+
+    line('M45 43Q51 34 61 36M70 28Q77 24 85 27M96 34Q105 34 109 42',1.25)+
+    fine('M37 50q5-5 10-4M47 53l6-5M58 49q7-5 13-4M71 56q7-4 11-4M90 48q6-3 11-2M105 54l7-2M56 59l5-1M81 36l6 1')+
+    details(repeat(15,i=>spot(43+(i%6)*11+(i%2)*2,42+Math.floor(i/6)*6,i%4===0?1.2:.75)));
+
+  art.dessert=
+    shape('M71 70Q78 76 72 87Q69 92 51 94Q46 96 53 99Q77 105 104 98Q109 94 98 92Q81 90 81 76L84 68Z')+
+    line('M70 95Q78 91 79 80M55 98Q75 102 97 97',1)+
+    shape('M30 45L129 43C125 57 103 74 82 77C59 76 39 62 30 45Z')+
+    line('M39 52Q54 67 74 71M85 72Q108 65 120 54',1.2)+
+    marks(11,i=>'M'+(43+i*3.5)+' '+(55+i*1.35)+'l5 7')+
+    oval(79,44,50,12)+
+    shape('M35 44Q40 34 53 35Q55 27 68 30Q73 20 85 27Q98 25 104 34Q116 32 123 43C106 54 57 58 35 44Z')+
+    fine('M43 44Q54 39 63 41M66 36Q74 31 82 35M87 45Q99 40 105 42')+
+    transform(berry,87,28,.65,17)+transform(leaf,87,23,.6,-18);
+
+  const lettuce =
+    shape('M0 0C-12-7-19-10-16-16Q-20-22-13-23Q-14-30-5-27Q-2-32 4-25Q12-27 13-19Q20-18 16-12Q18-7 8-5Z')+
+    line('M0-1L-3-21M-1-8L-10-16M-2-14L4-22',1)+fine('M3-4Q10-8 11-14M-5-9L-11-11');
+  const tomato =
+    oval(0,0,11,9)+line('M-5-7L-2-6L0-9L2-6L6-7',1)+fine('M-8 1Q-8 5-4 6M6-4Q8-2 8 0');
+  art.salad=bowl+transform(lettuce,61,51,.96,-35)+transform(lettuce,82,48,1.02,-6)+
+    transform(lettuce,104,48,.93,30)+transform(tomato,49,51,.88,-16)+transform(tomato,94,50,.81,8)+
+    transform(lettuce,76,57,.7,42)+transform(leaf,105,56,.75,8)+rim;
+
+  art.pasta=
+    transform(plate,0,2,1)+
+    shape('M29 74Q35 65 47 64Q48 55 60 55Q64 47 80 49Q93 43 102 52Q114 52 117 60Q132 61 135 71Q132 80 117 82Q87 93 51 85Q36 85 29 74Z')+
+    line('M35 74Q49 62 64 66T94 61Q106 51 118 63M40 79Q55 65 74 70T108 66Q119 60 129 68M52 81Q66 72 82 77T114 73Q124 68 130 74M54 60Q65 54 78 59T102 56M68 53Q76 50 86 53M72 83Q87 78 98 81T116 78',1.5)+
+    fine('M37 76Q53 65 63 68M63 73Q75 69 83 72M56 84Q64 78 73 78M86 66Q99 64 106 59M114 70Q122 65 126 67')+
+    shape('M57 44L106 12Q110 8 113 11Q116 14 111 17L65 48Z')+
+    line('M71 39L62 46Q57 51 48 51L39 48M64 41L55 46L43 43M60 38L52 41L44 38',1.5)+
+    line('M46 39Q39 43 49 45Q60 47 57 42M44 43Q37 47 50 49Q62 51 59 46M45 48Q38 51 49 54Q61 56 60 51M48 53Q42 64 51 65Q61 65 59 54M53 54Q51 65 62 67',1.7)+
+    transform(leaf,90,75,.7,-10);
+
+  art.sauce =
+    transform(plate,8,13,.9)+
+    shape('M112 46Q121 28 132 30Q144 31 140 44Q137 53 118 59L115 55Q130 51 134 42Q137 34 132 35Q125 35 119 48Z')+
+    shape('M25 40Q33 38 47 46C69 51 91 39 118 39C125 55 118 70 104 77Q95 81 89 82L88 86Q79 90 63 86L62 82C48 78 39 67 37 57Q33 46 25 40Z')+
+    shape('M29 41Q40 40 52 44Q69 46 86 40Q104 34 118 39C106 48 69 58 49 51Q40 47 29 41Z')+
+    line('M41 57Q50 73 64 78M62 82Q73 85 88 82M93 77Q105 71 112 59',1.2)+
+    fine('M43 58L51 67M46 58L58 71M49 57L63 72M53 58L63 68M58 59L67 68M98 72L107 65M102 72L109 65M105 73L111 67');
+
+  const steak =
+    shape('M23 63Q23 51 37 45Q46 32 60 35Q72 29 84 37Q96 37 97 50Q103 65 90 77Q80 85 60 85Q43 88 32 80Q22 73 23 63Z')+
+    shape('M25 59Q30 49 40 46Q49 35 60 38Q71 32 83 40Q95 40 95 52Q91 66 78 71Q59 79 40 73Q28 70 25 59Z')+
+    line('M33 57Q42 49 52 47M42 64L69 40M52 68L80 44M64 69L90 47M78 67L92 55',1.85)+
+    marks(11,i=>'M'+(29+i*5.4)+' '+(69+Math.sin(i/4)*6).toFixed(1)+'l2 5');
+  const meatSlice =
+    shape('M-5-17Q8-20 13-14Q16-4 8 8Q-1 18-11 17Q-17 13-13 6Q-7-3-5-17Z')+
+    line('M-7 13Q4 10 10-7Q11-12 7-14',1.15)+fine('M-8 8L-5 3M-3 4L2-3M2-4L6-10');
+  art.meat=transform(plate,0,5,1)+steak+
+    transform(meatSlice,95,65,.91,23)+transform(meatSlice,108,66,.93,29)+transform(meatSlice,120,68,.82,34)+
+    transform(sprig,45,83,.7,-2);
+
+  art.juice=
+    shape('M91 36Q107 21 119 31C130 43 117 65 103 67L98 62Q111 54 114 43Q116 32 107 35L98 44Z')+
+    shape('M40 25Q58 31 88 24L95 21Q90 37 95 47C102 59 107 73 100 87Q93 99 65 96Q42 94 39 84Q34 71 43 53Q49 42 47 34Z')+
+    shape('M40 25Q62 16 88 20L95 21Q87 30 64 31Q50 31 40 25Z')+
+    line('M43 57Q66 65 96 56M44 84Q65 94 94 86M50 67Q46 77 50 82M88 62Q96 72 92 83',1.25)+
+    fine('M49 39L48 47M54 40L52 49M56 64L53 72M59 64L57 70M44 76L45 83M93 66L96 77')+
+    transform(citrus,112,83,1.03,-15)+transform(leaf,114,71,.79,-14);
+
+  const skewerCold =
+    line('M-31 1L45-1',2.1)+
+    transform(tomato,-13,0,.73,-8)+transform(leaf,-8,2,.61,63)+
+    shape('M2-5L9-9L18-5L18 4L10 8L2 5Z')+line('M2-5L10-1L18-5M10-1L10 8',1)+
+    transform(tomato,26,0,.6,2)+oval(46,-1,3,1.7);
+  art.coldBites=transform(plate,0,2,1)+
+    transform(skewerCold,71,51,1.13,-27)+transform(skewerCold,88,69,1.12,-24);
+
+  const hotBite =
+    shape('M35 54L124 52C122 71 111 86 86 89Q55 92 41 73Z')+
+    oval(79,53,45,13)+
+    shape('M40 53Q46 46 55 45Q61 37 68 40Q77 33 84 40Q96 35 105 44Q115 44 119 53Q104 65 65 63Q48 61 40 53Z')+
+    line('M43 64Q54 80 69 84M81 86Q104 84 113 74',1.1)+
+    fine('M48 67L54 74M51 67L59 76M55 68L63 77M60 69L67 77M46 52L50 49M57 50L64 46M76 47L82 44M88 53L94 48M102 50L105 48')+
+    line('M69 33Q75 25 69 19M84 31Q89 24 86 18',1.2);
+  art.hotBites=shape('M37 52C13 32 11 61 40 65L44 61C21 61 18 45 27 47L38 55Z')+
+    shape('M119 50Q135 38 142 45Q149 54 125 62L121 59Q138 52 138 48Q134 45 123 54Z')+hotBite+
+    transform(sprig,75,51,.66,1);
+
+  const meatCube =
+    shape('M-11-8L-5-12L8-10L13-4L10 8L0 12L-11 6Z')+
+    line('M-10-6L1-2L11-5M1-2L0 10',1.1)+fine('M-7-6L-4-7M-5 1L-1 3M5 3L8 0M3 7L7 4');
+  const kebab=
+    line('M-50 0L57 0',2.1)+oval(58,0,7,2.7)+
+    transform(meatCube,-27,0,.76,-11)+transform(meatCube,-7,0,.86,12)+transform(meatCube,15,0,.83,-10)+
+    shape('M-17-8L-13-8L-14 8L-18 6ZM4-7L7-9L8 8L4 9Z')+
+    line('M-48 0L-53 0',1);
+  art.skewers=transform(kebab,71,53,1.04,-32)+transform(kebab,92,70,1.03,-31);
+
+  art.pizza=
+    shape('M24 35Q45 18 80 22Q109 22 134 39L77 91Q73 98 71 88L69 83L63 85Q61 83 62 76Z')+
+    shape('M24 35Q49 16 80 21Q109 20 135 37Q139 42 134 47Q129 49 124 44Q104 31 82 31Q53 29 30 43Q22 43 24 35Z')+
+    line('M32 34Q42 27 60 24M83 25Q105 24 120 34M35 43L64 74M123 48L81 83',1.2)+
+    transform(salami,56,47,.64,-12)+transform(salami,97,44,.62,8)+transform(salami,78,66,.71,-15)+
+    transform(leaf,69,54,.67,-23)+
+    fine('M37 33L43 30M46 30L52 27M56 27L61 26M92 26L98 27M106 29L113 32M116 34L122 38M47 54Q51 58 56 58M92 57L97 54M64 65L69 64M80 79L84 76');
+
+  const burger =
+    shape('M30 65Q67 54 107 65L102 77Q78 91 43 80Q32 77 30 65Z')+
+    shape('M29 63L36 57L43 58L53 53L64 56L74 52L84 55L96 52L107 59L109 65L98 68L89 66L82 73L70 68L59 71L49 68L39 70Z')+
+    shape('M28 57Q28 36 48 27Q75 15 98 32Q110 43 110 56C92 69 50 69 28 57Z')+
+    line('M32 56Q64 67 105 56M36 71Q69 82 99 72',1.1)+
+    fine('M35 48L37 44M42 41l4-2M50 34l4 1M54 45l3-2M62 31l4 1M72 39l4-1M80 30l4 2M91 39l3 2M44 53l4 1M91 50l3 1');
+  art.party=transform(burger,-2,4,1.04)+transform(sweetCup,115,75,.83,-11);
+
+  art.cocktails=
+    shape('M35 39Q75 35 123 39L84 72Q81 76 81 89Q83 93 99 95L100 98Q77 103 57 97L60 94Q73 93 75 89L76 73Z')+
+    oval(79,39,44,4.1)+line('M49 50Q77 47 109 50M53 50L74 67M81 70L102 54M75 95Q80 94 83 95',1.2)+
+    marks(7,i=>'M'+(53+i*2.5)+' '+(51+i*.6)+'l11 9')+
+    line('M66 53L105 18',1.45)+transform(citrus,108,34,.75,17)+
+    oval(86,35,7,4)+line('M83 34L89 35',.9);
+
+  art.bakerySandwich=transform(plate,0,2,1)+transform(tart,10,20,.66,-8)+transform(sandwich,55,30,.68,4);
+  art.jamSpread=transform(jam,-5,1,.94,-5)+transform(spread,57,37,.72,3);
+
+  const groups = {
+    hot:['hot','cb-bebidas-quentes'],
+    cold:['cold','cb-bebidas-geladas'],
+    pastry:['savory','cb-salgados'],
+    sandwich:['sandwich'],
+    sweets:['sweet','cb-doces','cq-doces'],
+    spread:['cb-pastas'],
+    charcuterie:['cb-frios'],
+    tart:['cb-fornerias'],
+    jam:['cb-geleias'],
+    sides:['cb-guarnicoes','bf-guarnicoes'],
+    muffin:['cb-bolos'],
+    dessert:['cb-sobremesas','bf-sobremesas'],
+    bakerySandwich:['cb-fornerias-ou-sanduiches'],
+    jamSpread:['cb-geleias-ou-pates'],
+    salad:['bf-saladas'],
+    pasta:['bf-massas','it-massas'],
+    sauce:['bf-molhos-massas','bf-molhos-carnes','it-molhos'],
+    meat:['bf-carnes'],
+    juice:['bf-sucos','cq-sucos','fi-sucos'],
+    coldBites:['cq-frios'],
+    hotBites:['cq-quentes'],
+    skewers:['ch-espetinhos'],
+    pizza:['it-pizzas'],
+    party:['infantil-opcoes'],
+    cocktails:['dk-drinks']
+  };
+  const byId=new Map(Object.entries(groups).flatMap(([key,ids])=>ids.map(id=>[id,key])));
+  let serial=0;
+
+  window.menuoCategoryArt = category => {
+    const key=byId.get(typeof category==='string'?category:category?.id);
+    if(!key)return '';
+    const id='menuo-category-print-'+(++serial);
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 112" data-category-art="'+key+'" aria-hidden="true" focusable="false">'+
+      '<defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="112" style="mask-type:luminance">'+
+      '<g stroke="white" fill="black" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round">'+
+      art[key]+'</g></mask></defs><rect width="160" height="112" fill="currentColor" mask="url(#'+id+')"/></svg>';
+  };
+})();
 
 (() => {
   const preview = location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.port === '43927';
@@ -2631,6 +2998,7 @@ const backBtn=()=>action('back','linkbtn step-back',icon('left')+'<span class="b
 const title=(t,p='')=>'<div class="panel-title"><h1 tabindex="-1">'+esc(t)+'</h1>'+(p?'<p>'+esc(p)+'</p>':'')+'</div>';
 const mobileContext=(ico,txt)=>'<div class="mobile-context">'+icon(ico)+esc(txt)+'</div>';
 const ticketArt=src=>'<img class="ticket-art" src="'+src+'" alt="">';
+const categoryPicture=(category,mini=false)=>'<span class="'+(mini?'category-glyph':'category-art')+'" aria-hidden="true">'+window.menuoCategoryArt(category)+'</span>';
 const topSteps=['Serviço','Formato','Cardápio','Evento'];
 function stage(){
  if(state.screen==='home')return 0;
@@ -2721,7 +3089,7 @@ function formatPrice(f){
 function formatCopy(f, animate=false){
  const required=menu().categories.filter(c=>f.counts[c.id]>0);
  const total=required.reduce((sum,c)=>sum+f.counts[c.id],0);
- const selected=required.map(c=>'<li>'+icon(c.icon)+'<span>'+esc(c.name)+'</span><b>×'+f.counts[c.id]+'</b></li>');
+ const selected=required.map(c=>'<li>'+categoryPicture(c,true)+'<span>'+esc(c.name)+'</span><b>×'+f.counts[c.id]+'</b></li>');
  const fixed=f.included.map(item=>'<li>'+icon('check')+'<span>'+esc(item)+'</span></li>');
  const sections=[];
  if(selected.length)sections.push('<h3>Escolha '+total+(total===1?' opção':' opções')+'</h3><ul>'+selected.join('')+'</ul>');
@@ -2794,7 +3162,7 @@ function ticketMenu(){
  const qty=(state.choices[c.id]||[]).length;
  const count=f.counts[c.id]||0;
  const ready=state.delegated[c.id]||(count?qty>=count:qty>0);
- return '<span class="'+(state.screen==='pick'&&state.categoryIndex===i?'current-cat':'')+'">'+icon(ready?'check':c.icon)+esc(c.name)+'<strong>'+(state.delegated[c.id]?'Menuo':count?qty+'/'+count:qty||'Opcional')+'</strong></span>';
+ return '<span class="'+(state.screen==='pick'&&state.categoryIndex===i?'current-cat':'')+'">'+categoryPicture(c,true)+esc(c.name)+'<strong>'+(ready?icon('check'):'')+(state.delegated[c.id]?'Menuo':count?qty+'/'+count:qty||'Opcional')+'</strong></span>';
  }).join('');
  return '<aside class="ticket">'+ticketArt(engraving(f))+'<h2>'+esc(f.name)+'</h2><p class="price">'+formatPrice(f)+'</p><hr><div class="ticket-list">'+(side||f.included.map(x=>'<span>'+icon('check')+esc(x)+'</span>').join(''))+'</div>'+metrics(f)+'</aside>';
 }
@@ -2804,8 +3172,7 @@ function pickPage(){
  const buttons=cat.options.map(x=>action('pick-option','choice','<span>'+esc(x)+'</span><span class="tick">'+icon('check')+'</span>',x,'aria-pressed="'+chosen.includes(x)+'"')).join('');
  const stepMsg='Grupo '+(state.categoryIndex+1)+' de '+cats().length;
  const desc=required?(required===1?'Escolha 1 opção':'Escolha '+required+' opções'):'Indique suas preferências, se quiser.';
- const artKey={hot:'coffee',cold:'drinks',savory:'cafe',sandwich:'brunch',sweet:'infantil'}[cat.id]||state.serviceId;
- return '<div class="flow pick-page">'+ticketMenu()+'<section class="work-panel"><div class="pick-cover"><div><p class="pick-context">'+esc(format().name)+' · '+stepMsg+'</p><h1 tabindex="-1">'+esc(cat.name)+'</h1></div><img src="'+assets.art[artKey]+'" alt=""></div><div class="selection-rule"><b>'+desc+'</b><span class="cat-count">'+(required?chosen.length+' de '+required:'Opcional')+'</span></div><div class="choice-list" role="group" aria-label="'+esc(cat.name)+'">'+buttons+'</div><div class="page-controls"><div class="cat-progress" aria-label="'+stepMsg+'">'+cats().map((_,i)=>'<i class="'+(i===state.categoryIndex?'here':i<state.categoryIndex?'filled':'')+'"></i>').join('')+'</div><span class="option-total">'+cat.options.length+' opções</span></div><div id="hint" role="status" class="notice"></div></section></div>';
+ return '<div class="flow pick-page">'+ticketMenu()+'<section class="work-panel"><div class="pick-cover"><div><p class="pick-context">'+esc(format().name)+' · '+stepMsg+'</p><h1 tabindex="-1">'+esc(cat.name)+'</h1></div>'+categoryPicture(cat)+'</div><div class="selection-rule"><b>'+desc+'</b><span class="cat-count">'+(required?chosen.length+' de '+required:'Opcional')+'</span></div><div class="choice-list" role="group" aria-label="'+esc(cat.name)+'">'+buttons+'</div><div class="page-controls"><div class="cat-progress" aria-label="'+stepMsg+'">'+cats().map((_,i)=>'<i class="'+(i===state.categoryIndex?'here':i<state.categoryIndex?'filled':'')+'"></i>').join('')+'</div><span class="option-total">'+cat.options.length+' opções</span></div><div id="hint" role="status" class="notice"></div></section></div>';
 }
 function extraPage(){
  const boxes=extras().map(x=>{
@@ -3050,8 +3417,8 @@ document.addEventListener('click',e=>{
  main.querySelector('.cat-count').textContent=limit?chosen.length+' de '+limit:'Opcional';
  const ticketRow=main.querySelector('.current-cat');
  if(ticketRow){
-   ticketRow.querySelector('strong').textContent=limit?chosen.length+'/'+limit:chosen.length||'Opcional';
-   ticketRow.querySelector('svg').outerHTML=icon((limit?chosen.length===limit:chosen.length>0)?'check':c.icon);
+   const ready=limit?chosen.length===limit:chosen.length>0;
+   ticketRow.querySelector('strong').innerHTML=(ready?icon('check'):'')+(limit?chosen.length+'/'+limit:chosen.length||'Opcional');
  }
  main.querySelector('#hint').replaceChildren();
  main.querySelector('#hint').classList.remove('active-notice');
