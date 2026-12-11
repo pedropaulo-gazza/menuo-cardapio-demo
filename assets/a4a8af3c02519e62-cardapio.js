@@ -373,7 +373,7 @@ function icon(name) {
 })();
 
 (() => {
-  const preview = location.protocol === 'file:' || location.hostname.endsWith('.github.io') || location.port === '43927';
+  const preview = !document.querySelector('base[data-history]');
   const config = {mode: preview ? 'demo' : 'loading', orderingEnabled: false, analyticsId: ''};
   const runtime = {config};
   async function load() {
